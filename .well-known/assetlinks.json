@@ -1,8 +1,11 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.prokushkin.croissant",
-        "sha256_cert_fingerprints": ["1C:5C:4A:33:AA:B5:28:73:DD:DB:DF:D0:BB:66:07:CB:46:86:27:25:66:2D:C7:50:16:03:E7:76:13:AD:54:FE"]
-      }
-    }]
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.prokushkin.croissant",
+    "sha256_cert_fingerprints": [
+      "DE:3C:C7:3C:7C:FC:D0:6D:D5:EE:51:63:3D:97:38:E0:D9:53:B9:75:26:64:B9:40:C5:CC:51:56:C1:5B:CC:8D",
+      "1C:5C:4A:33:AA:B5:28:73:DD:DB:DF:D0:BB:66:07:CB:46:86:27:25:66:2D:C7:50:16:03:E7:76:13:AD:54:FE"
+    ]
+  }
+}]

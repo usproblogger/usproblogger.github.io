@@ -29,7 +29,7 @@ function build(){
  for(var at=0;at<14;at++){
   var picks=Pn.slice(0,Math.min(nn,per)).map(function(x){return["n",x]}).concat(Pp.slice(0,per).map(function(x){return["p",x]}),Pa.slice(0,mob?per:per+3).map(function(x){return["a",x]}));
   picks.sort(function(a,b){return b[1][2]*b[1][3]-a[1][2]*a[1][3]});
-  var placed=[nav()],out=[],ok=true;if(PF&&!mob){var pe=document.querySelector(".item-view article.post-outer-container");if(pe){var pr=pe.getBoundingClientRect();placed.push({x:pr.left-24,y:0,w:pr.width+48,h:H});}}
+  var placed=[nav()],out=[],ok=true;if(PF&&!mob){var pe=document.querySelector(".item-view article.post-outer-container");if(pe){var pr=pe.getBoundingClientRect();placed.push({x:pr.left-24,y:0,w:pr.width+48,h:pr.bottom+(scrollY||0)+24});}}
   for(var i=0;i<picks.length;i++){
    var it=picks[i][1],w=it[2]*sc,h=it[3]*sc,g=10*sc,done=false;
    if(w>W-16||h>H-16){ok=false;continue;}

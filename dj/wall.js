@@ -31,7 +31,7 @@ function build(){
   picks.sort(function(a,b){return b[1][2]*b[1][3]-a[1][2]*a[1][3]});
   var placed=[nav()],out=[],ok=true;if(PF&&!mob){var pe=document.querySelector(".item-view article.post-outer-container");if(pe){var pr=pe.getBoundingClientRect();placed.push({x:pr.left-24,y:0,w:pr.width+48,h:pr.bottom+(scrollY||0)+24});}}
   for(var i=0;i<picks.length;i++){
-   var it=picks[i][1],w=it[2]*sc,h=it[3]*sc,g=10*sc,done=false;
+   var it=picks[i][1],ef=picks[i][0]=="n"?Math.sqrt(38000/(it[2]*it[3])):1,w=it[2]*sc*ef,h=it[3]*sc*ef,g=10*sc,done=false;
    if(w>W-16||h>H-16){ok=false;continue;}
    for(var t=0;t<500;t++){
     var r={x:Math.random()*(W-w-16)+8,y:Math.random()*(H-h-16)+8,w:w,h:h},q={x:r.x-g,y:r.y-g,w:w+2*g,h:h+2*g},c=false;

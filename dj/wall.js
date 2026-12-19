@@ -54,7 +54,7 @@ function build(){
    }
    if(!done)ok=false;
   }
-  if(out.length>best.length)best=out;if(ok)break; if(at%2)sc*=.93;else per=Math.max(mob?3:6,per-1);
+  if(out.length>best.length)best=out;if(ok)break; if(at%2&&(mob||WO))sc*=.93;else per=Math.max(mob?3:4,per-1);
  }
  if(!ok)out=best;if(!out.length)return;
  var U={n:{},p:{},a:{},g:{}};out.forEach(function(o){if(U[o[0]])U[o[0]][o[1][0]]=1;});sv("n",Dn,U.n);sv("p",Dp,U.p);sv(AK,Da,U.a);

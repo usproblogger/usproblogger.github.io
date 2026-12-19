@@ -38,13 +38,14 @@ function live(kw){
 function build(){
  var W=innerWidth,H=Math.max(innerHeight,document.documentElement.clientHeight),mob=W<700;
  var nn=mob?2:3+Math.floor(Math.random()*3),per=mob?5:12,sc=Math.max(.5,Math.min(1.15,Math.sqrt(W*H/(1920*1200))))*(mob?.62:.78);
+ var WO={1:[2,1,8,1.3,52000,1.3],2:[1,1,5,1.6,70000,1.5],3:[2,2,10,1.15,60000,1.6]}[(location.search.match(/[?&]wo=(\d)/)||[])[1]],NA=38000,PS=1,AN=null,PN=null;if(WO&&!mob){nn=WO[0];PN=WO[1];AN=WO[2];sc*=WO[3];NA=WO[4];PS=WO[5];}
  var Dn=dk("n"),Dp=dk("p"),Da=dk(AK),Pn=Dn.list,Pp=Dp.list,Pa=Da.list,best=[];
  for(var at=0;at<14;at++){
-  var picks=Pn.slice(0,Math.min(nn,per)).map(function(x){return["n",x]}).concat(Pp.slice(0,Math.max(1,Math.round(per/3))).map(function(x){return["p",x]}),Pa.slice(0,mob?per+3:per+10).map(function(x){return["a",x]})).concat(mob||!PGN?[]:PG.filter(function(x){return location.pathname!=x[4]}).map(function(x){return["g",x]}));
+  var picks=Pn.slice(0,Math.min(nn,per)).map(function(x){return["n",x]}).concat(Pp.slice(0,PN||Math.max(1,Math.round(per/3))).map(function(x){return["p",x]}),Pa.slice(0,AN?Math.max(3,AN-(12-per)):mob?per+3:per+10).map(function(x){return["a",x]})).concat(mob||!PGN?[]:PG.filter(function(x){return location.pathname!=x[4]}).map(function(x){return["g",x]}));
   picks.sort(function(a,b){return b[1][2]*b[1][3]-a[1][2]*a[1][3]});
   var placed=[nav()],out=[],ok=true;if(PF&&!mob){var pe=document.querySelector(".item-view article.post-outer-container");if(pe){var pr=pe.getBoundingClientRect();placed.push({x:pr.left-24,y:0,w:pr.width+48,h:pr.bottom+(scrollY||0)+24});}}
   for(var i=0;i<picks.length;i++){
-   var it=picks[i][1],ef=picks[i][0]=="n"?Math.sqrt(38000/(it[2]*it[3])):1,w=it[2]*sc*ef,h=it[3]*sc*ef,g=10*sc,done=false;
+   var it=picks[i][1],ef=picks[i][0]=="n"?Math.sqrt(NA/(it[2]*it[3])):picks[i][0]=="p"?PS:1,w=it[2]*sc*ef,h=it[3]*sc*ef,g=10*sc,done=false;
    if(w>W-16||h>H-16){ok=false;continue;}
    for(var t=0;t<500;t++){
     var r={x:Math.random()*(W-w-16)+8,y:Math.random()*(H-h-16)+8,w:w,h:h},q={x:r.x-g,y:r.y-g,w:w+2*g,h:h+2*g},c=false;

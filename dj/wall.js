@@ -38,7 +38,7 @@ function live(kw){
 function build(){
  var W=innerWidth,H=Math.max(innerHeight,document.documentElement.clientHeight),mob=W<700;
  var nn=mob?2:3+Math.floor(Math.random()*3),per=mob?5:12,sc=Math.max(.5,Math.min(1.15,Math.sqrt(W*H/(1920*1200))))*(mob?.62:.78);
- var WO={1:[2,1,8,1.3,52000,1.3],2:[1,1,5,1.6,70000,1.5],3:[2,2,10,1.15,60000,1.6]}[(location.search.match(/[?&]wo=(\d)/)||[])[1]],NA=52000,PS=1.3,AN=null,PN=null;if(!mob&&!WO)sc*=1.3;if(WO&&!mob){nn=WO[0];PN=WO[1];AN=WO[2];sc*=WO[3];NA=WO[4];PS=WO[5];}
+ var WO={1:[2,1,8,1.3,52000,1.3],2:[1,1,5,1.6,70000,1.5],3:[2,2,10,1.15,60000,1.6]}[(location.search.match(/[?&]wo=(\d)/)||[])[1]],NA=38000,PS=1,AN=null,PN=null;if(!mob&&!WO)sc*=1.3;if(WO&&!mob){nn=WO[0];PN=WO[1];AN=WO[2];sc*=WO[3];NA=WO[4];PS=WO[5];}
  var Dn=dk("n"),Dp=dk("p"),Da=dk(AK),Pn=Dn.list,Pp=Dp.list,Pa=Da.list,best=[];
  for(var at=0;at<14;at++){
   var picks=Pn.slice(0,Math.min(nn,per)).map(function(x){return["n",x]}).concat(Pp.slice(0,PN||Math.max(1,Math.round(per/3))).map(function(x){return["p",x]}),Pa.slice(0,AN?Math.max(3,AN-(12-per)):mob?per+3:per+10).map(function(x){return["a",x]})).concat(mob||!PGN?[]:PG.filter(function(x){return location.pathname!=x[4]}).map(function(x){return["g",x]}));

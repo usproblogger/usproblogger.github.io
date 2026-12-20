@@ -39,7 +39,8 @@
       '<div class="pk-row"><span class="pk-tv">About $110K since 2001</span></div>' +
       '<div class="pk-bar"><span style="width:85%;background:#3f5a45"></span><span style="width:12%;background:#c9a86a"></span><span style="width:3%;background:#8fa3b8"></span></div>' +
       '<div class="pk-leg"><span><i style="background:#3f5a45"></i>Federal <em>about 6 in 7 dollars</em></span><span><i style="background:#c9a86a"></i>Illinois <em>about 1 in 8</em></span><span><i style="background:#8fa3b8"></i>Minnesota <em>about 3 in 100</em></span></div>' +
-      '<div class="pk-src">Rounded and approximate; early years estimated.</div>' +
+      '<div class="pk-row" style="margin-top:14px"><span class="pk-tn">That would keep every Chicago Public Library branch in pencils for about 18 years.</span></div>' +
+      '<div class="pk-src">Rounded and approximate; early years and pencil count estimated.</div>' +
       '<div id="pk-debt" style="display:none"><hr><div class="pk-tl">US National Debt</div>' +
       '<div class="pk-row"><span class="pk-tv" id="pk-dv"></span><span class="pk-tn" id="pk-dd"></span></div>' +
       '<div class="pk-src">Source: U.S. Treasury, Debt to the Penny. Updates each business day.</div></div>';

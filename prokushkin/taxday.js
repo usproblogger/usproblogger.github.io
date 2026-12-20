@@ -17,9 +17,11 @@
       '#pk-taxcard .pk-leg{display:flex;flex-wrap:wrap;gap:6px 26px;font:400 14px/1.4 Montserrat,sans-serif;color:#4a463d}' +
       '#pk-taxcard .pk-leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}' +
       '#pk-taxcard .pk-leg em{font-style:normal;color:#8c8270}' +
+      '#pk-taxcard .pk-tick{font-variant-numeric:tabular-nums}' +
       '@media (max-width:600px){#pk-taxcard{padding:24px 20px}#pk-taxcard .pk-tv{font-size:28px;display:block}}';
     document.head.appendChild(css);
 
+    var TICK = /[?&]tick=1/.test(location.search);
     var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -37,6 +39,7 @@
       '<div class="pk-row"><span class="pk-tv">' + countTxt + '</span><span class="pk-tn">' + noteTxt + '</span></div>' +
       '<hr><div class="pk-tl">Taxes Owed and Paid</div>' +
       '<div class="pk-row"><span class="pk-tv">About $110K since 2001</span></div>' +
+      (TICK ? '<div class="pk-row"><span class="pk-tv pk-tick" id="pk-at"></span><span class="pk-tn">and counting, a penny about every 40 seconds at the estimated 2027 pace</span></div>' : '') +
       '<div class="pk-bar"><span style="width:85%;background:#3f5a45"></span><span style="width:12%;background:#c9a86a"></span><span style="width:3%;background:#8fa3b8"></span></div>' +
       '<div class="pk-leg"><span><i style="background:#3f5a45"></i>Federal <em>about 6 in 7 dollars</em></span><span><i style="background:#c9a86a"></i>Illinois <em>about 1 in 8</em></span><span><i style="background:#8fa3b8"></i>Minnesota <em>about 3 in 100</em></span></div>' +
       '<div class="pk-row" style="margin-top:14px"><span class="pk-tn">That would keep every Chicago Public Library branch in pencils for about 18 years.</span></div>' +
@@ -50,12 +53,26 @@
     if(intro && intro.parentNode){ intro.parentNode.insertBefore(card, intro.nextSibling); }
     else { var s = document.currentScript || document.querySelector('script[src*="taxday.js"]'); if(s && s.parentNode) s.parentNode.insertBefore(card, s); else return; }
 
-    var url = 'https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=1&fields=record_date,tot_pub_debt_out_amt';
+    if(TICK){
+      var at = document.getElementById('pk-at'), A0 = 110000, T0 = Date.parse('2026-12-20T06:00:00Z'), AR = 8000/31557600;
+      (function atick(){ var v = A0 + AR*Math.max(0,(Date.now()-T0)/1000); at.textContent = '$' + v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); setTimeout(atick, 1000); })();
+    }
+    var url = 'https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=' + (TICK ? 260 : 1) + '&fields=record_date,tot_pub_debt_out_amt';
     fetch(url).then(function(r){return r.json();}).then(function(j){
       var d = j && j.data && j.data[0]; if(!d) return;
       var t = parseFloat(d.tot_pub_debt_out_amt)/1e12; if(!(t > 0)) return;
       var p = d.record_date.split('-');
       document.getElementById('pk-dv').textContent = '$' + t.toFixed(2) + ' trillion';
+      if(TICK && j.data.length > 1){
+        var d0 = j.data[j.data.length-1], base = parseFloat(d.tot_pub_debt_out_amt);
+        var t1 = Date.parse(d.record_date+'T23:59:59Z'), t0 = Date.parse(d0.record_date+'T23:59:59Z');
+        var rate = (base - parseFloat(d0.tot_pub_debt_out_amt)) / ((t1 - t0)/1000);
+        if(rate > 0){
+          var dv = document.getElementById('pk-dv'); dv.className += ' pk-tick';
+          (function tick(){ var v = base + rate*((Date.now()-t1)/1000); dv.textContent = '$' + v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); requestAnimationFrame(tick); })();
+          document.getElementById('pk-dd').textContent = 'estimated live, growing about $' + Math.round(rate).toLocaleString('en-US') + ' a second';
+        }
+      }
       document.getElementById('pk-dd').textContent = 'as of ' + MON[parseInt(p[1],10)-1] + ' ' + parseInt(p[2],10) + ', ' + p[0];
       document.getElementById('pk-debt').style.display = 'block';
     }).catch(function(){});

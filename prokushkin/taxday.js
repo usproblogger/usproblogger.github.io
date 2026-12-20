@@ -36,7 +36,7 @@
       '<div class="pk-tl">Tax Day</div>' +
       '<div class="pk-row"><span class="pk-tv">' + countTxt + '</span><span class="pk-tn">' + noteTxt + '</span></div>' +
       '<hr><div class="pk-tl">Taxes Owed and Paid</div>' +
-      '<div class="pk-row"><span class="pk-tv">About $110K since 2001</span><span class="pk-tn">roughly a starter condo, paid in taxes</span></div>' +
+      '<div class="pk-row"><span class="pk-tv">About $110K since 2001</span></div>' +
       '<div class="pk-bar"><span style="width:85%;background:#3f5a45"></span><span style="width:12%;background:#c9a86a"></span><span style="width:3%;background:#8fa3b8"></span></div>' +
       '<div class="pk-leg"><span><i style="background:#3f5a45"></i>Federal <em>about 6 in 7 dollars</em></span><span><i style="background:#c9a86a"></i>Illinois <em>about 1 in 8</em></span><span><i style="background:#8fa3b8"></i>Minnesota <em>about 3 in 100</em></span></div>' +
       '<div class="pk-src">Rounded and approximate; early years estimated.</div>' +

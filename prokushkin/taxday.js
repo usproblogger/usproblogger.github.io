@@ -17,11 +17,20 @@
       '#pk-taxcard .pk-leg{display:flex;flex-wrap:wrap;gap:6px 26px;font:400 14px/1.4 Montserrat,sans-serif;color:#4a463d}' +
       '#pk-taxcard .pk-leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}' +
       '#pk-taxcard .pk-leg em{font-style:normal;color:#8c8270}' +
+      '#pk-taxcard .pk-eq{display:flex;flex-wrap:wrap;gap:28px 48px;margin:18px 0 4px}' +
+      '#pk-taxcard .pk-eqb{flex:1 1 220px;max-width:300px}' +
+      '#pk-taxcard .pk-waf{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;aspect-ratio:1}' +
+      '#pk-taxcard .pk-waf i{border-radius:3px;background:#e8e0cc}' +
+      '#pk-taxcard .pk-waf i.on{background:#e9b949}' +
+      '#pk-taxcard .pk-pond{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 4px;align-content:space-around;aspect-ratio:1;background:#d7e6ee;border-radius:14%;padding:6%;box-sizing:border-box}' +
+      '#pk-taxcard .pk-pond svg{width:100%;height:auto}' +
+      '#pk-taxcard .pk-eqt{font:700 16px/1.3 Montserrat,sans-serif;color:#2f2a22;margin-top:12px}' +
+      '#pk-taxcard .pk-eqs{font:italic 400 17px/1.35 "EB Garamond",Garamond,Georgia,serif;color:#4a463d}' +
       '#pk-taxcard .pk-tick{font-variant-numeric:tabular-nums}' +
       '@media (max-width:600px){#pk-taxcard{padding:24px 20px}#pk-taxcard .pk-tv{font-size:28px;display:block}}';
     document.head.appendChild(css);
 
-    var TICK = /[?&]tick=1/.test(location.search);
+    var TICK = !/[?&]tick=0/.test(location.search);
     var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -43,8 +52,13 @@
       '<div class="pk-bar"><span style="width:85%;background:#3f5a45"></span><span style="width:12%;background:#c9a86a"></span><span style="width:3%;background:#8fa3b8"></span></div>' +
       '<div class="pk-leg"><span><i style="background:#3f5a45"></i>Federal <em>about 6 in 7 dollars</em></span><span><i style="background:#c9a86a"></i>Illinois <em>about 1 in 8</em></span><span><i style="background:#8fa3b8"></i>Minnesota <em>about 3 in 100</em></span></div>' +
       '<div class="pk-row" style="margin-top:14px"><span class="pk-tn">That would keep every Chicago Public Library branch in pencils for about 18 years.</span></div>' +
+      '<div class="pk-tl" style="margin-top:22px">What about $350 a month in taxes is equivalent to</div>' +
+      '<div class="pk-eq"><div class="pk-eqb"><div class="pk-waf">' + (function(){var h='';for(var i=0;i<100;i++){var r=Math.floor(i/10),c=i%10,idx=(9-r)*10+c;h+='<i'+(idx<69?' class="on"':'')+'></i>';}return h;})() + '</div>' +
+      '<div class="pk-eqt">Chicago libraries</div><div class="pk-eqs">about 7 of every 10 dollars spent on pencils each month</div></div>' +
+      '<div class="pk-eqb"><div class="pk-pond">' + new Array(36).join('<svg viewBox="0 0 44 18"><ellipse cx="16" cy="9" rx="16" ry="8" fill="#5f8aa6"/><polygon points="29,9 44,1 44,17" fill="#5f8aa6"/><circle cx="8" cy="7" r="2" fill="#d7e6ee"/></svg>') + '</div>' +
+      '<div class="pk-eqt">Young fish</div><div class="pk-eqs">about 3,500 a month, enough to stock a 3-acre pond</div></div></div>' +
       '<div class="pk-row"><span class="pk-tn">Or about a million young fish for Illinois lakes and rivers, roughly two and a half weeks of state hatchery stocking.</span></div>' +
-      '<div class="pk-src">Rounded and approximate; early years, pencil and fish counts estimated.</div>' +
+      '<div class="pk-src">Rounded and approximate; early years, pencil and fish counts estimated. Each square is 1% of a month of pencils for all branches; each fish is 100 young fish.</div>' +
       '<div id="pk-debt" style="display:none"><hr><div class="pk-tl">US National Debt</div>' +
       '<div class="pk-row"><span class="pk-tv" id="pk-dv"></span><span class="pk-tn" id="pk-dd"></span></div>' +
       '<div class="pk-src">Source: U.S. Treasury, Debt to the Penny. Updates each business day.</div></div>';
@@ -63,6 +77,7 @@
       var t = parseFloat(d.tot_pub_debt_out_amt)/1e12; if(!(t > 0)) return;
       var p = d.record_date.split('-');
       document.getElementById('pk-dv').textContent = '$' + t.toFixed(2) + ' trillion';
+      document.getElementById('pk-dd').textContent = 'as of ' + MON[parseInt(p[1],10)-1] + ' ' + parseInt(p[2],10) + ', ' + p[0];
       if(TICK && j.data.length > 1){
         var d0 = j.data[j.data.length-1], base = parseFloat(d.tot_pub_debt_out_amt);
         var t1 = Date.parse(d.record_date+'T23:59:59Z'), t0 = Date.parse(d0.record_date+'T23:59:59Z');
@@ -73,7 +88,6 @@
           document.getElementById('pk-dd').textContent = 'estimated live, growing about $' + Math.round(rate).toLocaleString('en-US') + ' a second';
         }
       }
-      document.getElementById('pk-dd').textContent = 'as of ' + MON[parseInt(p[1],10)-1] + ' ' + parseInt(p[2],10) + ', ' + p[0];
       document.getElementById('pk-debt').style.display = 'block';
     }).catch(function(){});
   }

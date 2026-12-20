@@ -1,4 +1,4 @@
-/* Prokushkin LLC: Tax Day countdown + US debt card (home page only). 2026-12-20 */
+/* Prokushkin LLC: Tax Day countdown + taxes owed/paid split + US debt card (home page only). 2026-12-20 v2 */
 (function(){
   function run(){
     var home = document.body.classList.contains('homepage-view') || location.pathname === '/' || location.pathname === '';
@@ -12,6 +12,11 @@
       '#pk-taxcard .pk-row{margin:8px 0 0}' +
       '#pk-taxcard hr{border:0;border-top:1px solid #e3d8bf;margin:20px 0}' +
       '#pk-taxcard .pk-src{font:400 12px/1.4 Montserrat,sans-serif;color:#8c8270;margin-top:14px}' +
+      '#pk-taxcard .pk-bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:16px 0 12px}' +
+      '#pk-taxcard .pk-bar span{display:block;height:100%}' +
+      '#pk-taxcard .pk-leg{display:flex;flex-wrap:wrap;gap:6px 26px;font:400 14px/1.4 Montserrat,sans-serif;color:#4a463d}' +
+      '#pk-taxcard .pk-leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}' +
+      '#pk-taxcard .pk-leg em{font-style:normal;color:#8c8270}' +
       '@media (max-width:600px){#pk-taxcard{padding:24px 20px}#pk-taxcard .pk-tv{font-size:28px;display:block}}';
     document.head.appendChild(css);
 
@@ -30,6 +35,11 @@
     card.innerHTML =
       '<div class="pk-tl">Tax Day</div>' +
       '<div class="pk-row"><span class="pk-tv">' + countTxt + '</span><span class="pk-tn">' + noteTxt + '</span></div>' +
+      '<hr><div class="pk-tl">Taxes Owed and Paid</div>' +
+      '<div class="pk-row"><span class="pk-tv">About $110K since 2001</span><span class="pk-tn">roughly a starter condo, paid in taxes</span></div>' +
+      '<div class="pk-bar"><span style="width:85%;background:#3f5a45"></span><span style="width:12%;background:#c9a86a"></span><span style="width:3%;background:#8fa3b8"></span></div>' +
+      '<div class="pk-leg"><span><i style="background:#3f5a45"></i>Federal <em>about 6 in 7 dollars</em></span><span><i style="background:#c9a86a"></i>Illinois <em>about 1 in 8</em></span><span><i style="background:#8fa3b8"></i>Minnesota <em>about 3 in 100</em></span></div>' +
+      '<div class="pk-src">Rounded and approximate; early years estimated.</div>' +
       '<div id="pk-debt" style="display:none"><hr><div class="pk-tl">US National Debt</div>' +
       '<div class="pk-row"><span class="pk-tv" id="pk-dv"></span><span class="pk-tn" id="pk-dd"></span></div>' +
       '<div class="pk-src">Source: U.S. Treasury, Debt to the Penny. Updates each business day.</div></div>';

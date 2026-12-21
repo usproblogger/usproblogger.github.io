@@ -1,4 +1,4 @@
-/* Prokushkin LLC: Tax Day countdown + taxes owed/paid split + US debt card (all pages; home after intro, other pages above the page text). 2026-12-20 v2 */
+/* Prokushkin LLC: Tax Day countdown + taxes owed/paid split + US debt card (all pages; above the page text on every page). 2026-12-20 v2 */
 (function(){
   function run(){
     var home = document.body.classList.contains('homepage-view') || location.pathname === '/' || location.pathname === '';
@@ -74,7 +74,7 @@
 
     var intro = document.querySelector('.pk-intro');
     var bp = home ? null : (document.querySelector('.blog-posts') || document.querySelector('.post-outer-container') || document.querySelector('.post-outer'));
-    if(home && intro && intro.parentNode){ intro.parentNode.insertBefore(card, intro.nextSibling); }
+    if(home && intro && intro.parentNode){ intro.parentNode.insertBefore(card, intro); }
     else if(bp && bp.parentNode){ bp.parentNode.insertBefore(card, bp); }
     else { var s = document.currentScript || document.querySelector('script[src*="taxday.js"]'); if(s && s.parentNode) s.parentNode.insertBefore(card, s); else return; }
 

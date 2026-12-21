@@ -10,7 +10,7 @@
   var css=document.createElement('style');
   css.textContent=
     'html,body{background:#1b1a19!important;margin:0}'+
-    'body>*:not(#kk):not(script):not(style){display:none!important}'+
+    'body>*:not(#kk):not(#kk-lb):not(script):not(style){display:none!important}'+
     '#kk{color:#f0e9dd;font-family:"EB Garamond",Georgia,serif;max-width:1400px;margin:0 auto;padding:44px 0 30px}'+
     '#kk header{text-align:center;padding:0 20px}'+
     '#kk h1{font:italic 400 64px/1.1 "EB Garamond",Georgia,serif;margin:0;color:#f0e9dd}'+

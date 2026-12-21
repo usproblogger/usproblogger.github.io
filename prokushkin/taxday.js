@@ -22,8 +22,11 @@
       '#pk-taxcard .pk-waf{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;aspect-ratio:1}' +
       '#pk-taxcard .pk-waf i{border-radius:3px;background:#e8e0cc}' +
       '#pk-taxcard .pk-waf i.on{background:#e9b949}' +
-      '#pk-taxcard .pk-pond{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 4px;align-content:space-around;aspect-ratio:1;background:#d7e6ee;border-radius:14%;padding:6%;box-sizing:border-box}' +
-      '#pk-taxcard .pk-pond svg{width:100%;height:auto}' +
+      '#pk-taxcard .pk-x{}' +
+      '#pk-taxcard .pk-photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}' +
+      '#pk-taxcard .pk-live{display:flex;flex-wrap:wrap;gap:20px 48px}' +
+      '#pk-taxcard .pk-live>div{flex:1 1 240px}' +
+      '#pk-taxcard .pk-live .pk-tv{display:block;font-size:26px;margin:6px 0 2px}' +
       '#pk-taxcard .pk-eqt{font:700 16px/1.3 Montserrat,sans-serif;color:#2f2a22;margin-top:12px}' +
       '#pk-taxcard .pk-eqs{font:italic 400 17px/1.35 "EB Garamond",Garamond,Georgia,serif;color:#4a463d}' +
       '#pk-taxcard .pk-tick{font-variant-numeric:tabular-nums}' +
@@ -48,27 +51,30 @@
       '<div class="pk-row"><span class="pk-tv">' + countTxt + '</span><span class="pk-tn">' + noteTxt + '</span></div>' +
       '<hr><div class="pk-tl">Taxes Owed and Paid</div>' +
       '<div class="pk-row"><span class="pk-tv">About $110K since 2001</span></div>' +
-      (TICK ? '<div class="pk-row"><span class="pk-tv pk-tick" id="pk-at"></span><span class="pk-tn">and counting, a penny about every 40 seconds at the estimated 2027 pace</span></div>' : '') +
       '<div class="pk-bar"><span style="width:85%;background:#3f5a45"></span><span style="width:12%;background:#c9a86a"></span><span style="width:3%;background:#8fa3b8"></span></div>' +
       '<div class="pk-leg"><span><i style="background:#3f5a45"></i>Federal <em>about 6 in 7 dollars</em></span><span><i style="background:#c9a86a"></i>Illinois <em>about 1 in 8</em></span><span><i style="background:#8fa3b8"></i>Minnesota <em>about 3 in 100</em></span></div>' +
       '<div class="pk-row" style="margin-top:14px"><span class="pk-tn">That would keep every Chicago Public Library branch in pencils for about 18 years.</span></div>' +
       '<div class="pk-tl" style="margin-top:22px">What about $350 a month in taxes is equivalent to</div>' +
       '<div class="pk-eq"><div class="pk-eqb"><div class="pk-waf">' + (function(){var h='';for(var i=0;i<100;i++){var r=Math.floor(i/10),c=i%10,idx=(9-r)*10+c;h+='<i'+(idx<69?' class="on"':'')+'></i>';}return h;})() + '</div>' +
       '<div class="pk-eqt">Chicago libraries</div><div class="pk-eqs">about 7 of every 10 dollars spent on pencils each month</div></div>' +
-      '<div class="pk-eqb"><div class="pk-pond">' + new Array(36).join('<svg viewBox="0 0 44 18"><ellipse cx="16" cy="9" rx="16" ry="8" fill="#5f8aa6"/><polygon points="29,9 44,1 44,17" fill="#5f8aa6"/><circle cx="8" cy="7" r="2" fill="#d7e6ee"/></svg>') + '</div>' +
-      '<div class="pk-eqt">Young fish</div><div class="pk-eqs">about 3,500 a month, enough to stock a 3-acre pond</div></div></div>' +
+      '<div class="pk-eqb"><img class="pk-photo" src="https://cdn.jsdelivr.net/gh/usproblogger/usproblogger.github.io@edb1536f3de0ed34663d23204de0d1e3b3a33d0c/prokushkin/nps-brook-trout.jpg" alt="Brook trout, Great Smoky Mountains National Park" loading="lazy">' +
+      '<div class="pk-eqt">Young fish</div><div class="pk-eqs">about 3,500 a month, like this brook trout from Great Smoky Mountains National Park</div><div class="pk-src" style="margin-top:4px">Photo: National Park Service</div></div></div>' +
       '<div class="pk-row"><span class="pk-tn">Or about a million young fish for Illinois lakes and rivers, roughly two and a half weeks of state hatchery stocking.</span></div>' +
-      '<div class="pk-src">Rounded and approximate; early years, pencil and fish counts estimated. Each square is 1% of a month of pencils for all branches; each fish is 100 young fish.</div>' +
-      '<div id="pk-debt" style="display:none"><hr><div class="pk-tl">US National Debt</div>' +
-      '<div class="pk-row"><span class="pk-tv" id="pk-dv"></span><span class="pk-tn" id="pk-dd"></span></div>' +
-      '<div class="pk-src">Source: U.S. Treasury, Debt to the Penny. Updates each business day.</div></div>';
+      '<div class="pk-src">Rounded and approximate; early years, pencil and fish counts estimated. Each square is 1% of a month of pencils for all branches.</div>' +
+      '<hr><div class="pk-live">' +
+      '<div><div class="pk-tl">Alex\'s Taxes, Live Estimate</div><span class="pk-tv pk-tick" id="pk-at"></span><span class="pk-tn">a penny about every 40 seconds at the estimated 2027 pace</span></div>' +
+      '<div id="pk-debt" style="display:none"><div class="pk-tl">US National Debt</div><span class="pk-tv" id="pk-dv"></span><span class="pk-tn" id="pk-dd"></span></div>' +
+      '</div>' +
+      '<div class="pk-src">Debt source: U.S. Treasury, Debt to the Penny, projected live from the latest daily figure.</div>';
 
     var intro = document.querySelector('.pk-intro');
     if(intro && intro.parentNode){ intro.parentNode.insertBefore(card, intro.nextSibling); }
     else { var s = document.currentScript || document.querySelector('script[src*="taxday.js"]'); if(s && s.parentNode) s.parentNode.insertBefore(card, s); else return; }
 
+    var at = document.getElementById('pk-at');
+    if(!TICK){ at.textContent = '$110,000+'; }
     if(TICK){
-      var at = document.getElementById('pk-at'), A0 = 110000, T0 = Date.parse('2026-12-20T06:00:00Z'), AR = 8000/31557600;
+      var A0 = 110000, T0 = Date.parse('2026-12-20T06:00:00Z'), AR = 8000/31557600;
       (function atick(){ var v = A0 + AR*Math.max(0,(Date.now()-T0)/1000); at.textContent = '$' + v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); setTimeout(atick, 1000); })();
     }
     var url = 'https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=' + (TICK ? 260 : 1) + '&fields=record_date,tot_pub_debt_out_amt';

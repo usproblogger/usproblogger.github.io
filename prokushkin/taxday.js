@@ -20,8 +20,9 @@
       '#pk-taxcard .pk-eq{display:flex;flex-wrap:wrap;gap:28px 48px;margin:18px 0 4px}' +
       '#pk-taxcard .pk-eqb{flex:1 1 220px;max-width:300px}' +
       '#pk-taxcard .pk-waf{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;aspect-ratio:1}' +
-      '#pk-taxcard .pk-waf i{border-radius:3px;background:#e8e0cc}' +
-      '#pk-taxcard .pk-waf i.on{background:#e9b949}' +
+      '#pk-taxcard .pk-waf i{display:flex;justify-content:center}' +
+      '#pk-taxcard .pk-waf i b{display:block;width:42%;height:100%;clip-path:polygon(0 0,100% 0,100% 76%,50% 100%,0 76%);background:#e8e0cc}' +
+      '#pk-taxcard .pk-waf i.on b{background:linear-gradient(to bottom,#d98c8c 0 11%,#a9a9a9 11% 18%,#e9b949 18% 76%,#e3c79a 76% 91%,#3a3a3a 91%)}' +
       '#pk-taxcard .pk-x{}' +
       '#pk-taxcard .pk-photo{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1f2b2f;border-radius:10px}' +
       '#pk-taxcard .pk-live{display:flex;flex-wrap:wrap;gap:20px 48px}' +
@@ -55,12 +56,12 @@
       '<div class="pk-leg"><span><i style="background:#3f5a45"></i>Federal <em>about 6 in 7 dollars</em></span><span><i style="background:#c9a86a"></i>Illinois <em>about 1 in 8</em></span><span><i style="background:#8fa3b8"></i>Minnesota <em>about 3 in 100</em></span></div>' +
       '<div class="pk-row" style="margin-top:14px"><span class="pk-tn">That would keep every Chicago Public Library branch in pencils for about 18 years.</span></div>' +
       '<div class="pk-tl" style="margin-top:22px">What about $350 a month in taxes is equivalent to</div>' +
-      '<div class="pk-eq"><div class="pk-eqb"><div class="pk-waf">' + (function(){var h='';for(var i=0;i<100;i++){var r=Math.floor(i/10),c=i%10,idx=(9-r)*10+c;h+='<i'+(idx<69?' class="on"':'')+'></i>';}return h;})() + '</div>' +
+      '<div class="pk-eq"><div class="pk-eqb"><div class="pk-waf">' + (function(){var h='';for(var i=0;i<100;i++){var r=Math.floor(i/10),c=i%10,idx=(9-r)*10+c;h+='<i'+(idx<69?' class="on"':'')+'><b></b></i>';}return h;})() + '</div>' +
       '<div class="pk-eqt">Chicago libraries</div><div class="pk-eqs">about 7 of every 10 dollars spent on pencils each month</div></div>' +
       '<div class="pk-eqb"><img class="pk-photo" src="https://cdn.jsdelivr.net/gh/usproblogger/usproblogger.github.io@edb1536f3de0ed34663d23204de0d1e3b3a33d0c/prokushkin/nps-brook-trout.jpg" alt="Brook trout, Great Smoky Mountains National Park" loading="lazy">' +
       '<div class="pk-eqt">Young fish</div><div class="pk-eqs">about 3,500 a month, like this brook trout from Great Smoky Mountains National Park</div><div class="pk-src" style="margin-top:4px">Photo: National Park Service</div></div></div>' +
       '<div class="pk-row"><span class="pk-tn">Or about a million young fish for Illinois lakes and rivers, roughly two and a half weeks of state hatchery stocking.</span></div>' +
-      '<div class="pk-src">Rounded and approximate; early years, pencil and fish counts estimated. Each square is 1% of a month of pencils for all branches.</div>' +
+      '<div class="pk-src">Rounded and approximate; early years, pencil and fish counts estimated. Each pencil is 1% of a month of pencils for all branches.</div>' +
       '<hr><div class="pk-live">' +
       '<div><div class="pk-tl">Alex\'s Taxes, Live Estimate</div><span class="pk-tv pk-tick" id="pk-at"></span><span class="pk-tn">a penny about every 40 seconds at the estimated 2027 pace</span></div>' +
       '<div id="pk-debt" style="display:none"><div class="pk-tl">US National Debt</div><span class="pk-tv" id="pk-dv"></span><span class="pk-tn" id="pk-dd"></span></div>' +

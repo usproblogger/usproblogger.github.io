@@ -32,7 +32,7 @@
   document.head.appendChild(css);
   var fl=document.createElement('link'); fl.rel='stylesheet'; fl.href='https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Montserrat:wght@400&display=swap'; document.head.appendChild(fl);
   var P=location.pathname, page=/\/p\/about/.test(P)?'about':(/\/p\/contact/.test(P)?'contact':'home');
-  var h='<header><a href="/" style="text-decoration:none"><h1>Kushkin</h1></a><div class="sub">photos of Chicago, capital of central USA</div><nav><a href="/">Galleries</a><a href="/p/about.html">About</a><a href="/p/contact.html">Contact</a></nav></header>';
+  var h='<header><a href="/" style="text-decoration:none"><h1>Kushkin</h1></a><div class="sub">photos of Chicagoland</div><nav><a href="/">Galleries</a><a href="/p/about.html">About</a><a href="/p/contact.html">Contact</a></nav></header>';
   if(page==='about'){
     h+='<section class="txt"><h2>About</h2><p>Kushkin is a Chicago photographer drawn to the city\'s quieter moments: L platforms at dusk, warm-lit alleys, lakefront paths and parks in full autumn color.</p><p>Most photos are taken on foot, on the way somewhere, in whatever light the day gives. Several have been shared and well received on Reddit, including a November walk past Wrigley Field.</p><p>Prints and licensing are available through Shutterstock and Adobe Stock.</p></section>';
   } else if(page==='contact'){

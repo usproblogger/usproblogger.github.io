@@ -1,4 +1,4 @@
-/* Kushkin Photography home: film-strip rows. 2026-12-20 v1 */
+/* Kushkin Photography home: film-strip rows. 2026-12-21 smaller photos */
 (function(){
   if(document.getElementById('kk')) return;
   var B='https://cdn.jsdelivr.net/gh/usproblogger/usproblogger.github.io@17e0695450397913e32d8d90a12761c21f971347/kushkin/img/';
@@ -18,7 +18,7 @@
     '#kk .sub{font-size:20px;color:#a89c8c;margin:10px 0 16px}'+
     '#kk nav a{font:400 14px/1 Montserrat,Helvetica,Arial,sans-serif;letter-spacing:1px;color:#d8cfc2;text-decoration:none;margin:0 14px}'+
     '#kk nav a:hover{color:#c9a86a}'+
-    '#kk section{margin:46px 0 0}'+
+    '#kk section{margin:46px auto 0;max-width:900px}'+
     '#kk h2{font:400 28px/1.2 "EB Garamond",Georgia,serif;margin:0 0 16px;padding:0 40px;color:#f0e9dd}'+
     '#kk .strip{display:flex;gap:12px;padding:0 40px}'+
     '#kk .strip a{display:block;min-width:0;cursor:zoom-in}'+
@@ -28,7 +28,7 @@
     '#kk-lb{position:fixed;inset:0;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9999;cursor:zoom-out}'+
     '#kk-lb img{max-width:94vw;max-height:84vh}'+
     '#kk-lb p{color:#d8cfc2;font:italic 18px "EB Garamond",Georgia,serif;margin:14px 20px 0;text-align:center}'+
-    '@media(max-width:700px){#kk h1{font-size:46px}#kk h2{padding:0 18px;font-size:24px}#kk .strip{padding:0 12px;gap:6px}#kk nav a{margin:0 8px;font-size:13px}}';
+    '@media(max-width:700px){#kk h1{font-size:46px}#kk h2{padding:0 18px;font-size:24px}#kk .strip{padding:0 26px;gap:6px}#kk h2{padding:0 26px}#kk nav a{margin:0 8px;font-size:13px}}';
   document.head.appendChild(css);
   var fl=document.createElement('link'); fl.rel='stylesheet'; fl.href='https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Montserrat:wght@400&display=swap'; document.head.appendChild(fl);
   var P=location.pathname, page=/\/p\/about/.test(P)?'about':(/\/p\/contact/.test(P)?'contact':'home');

@@ -1,8 +1,8 @@
-/* Prokushkin LLC: Tax Day countdown + taxes owed/paid split + US debt card (home page only). 2026-12-20 v2 */
+/* Prokushkin LLC: Tax Day countdown + taxes owed/paid split + US debt card (all pages; home after intro, other pages above the page text). 2026-12-20 v2 */
 (function(){
   function run(){
     var home = document.body.classList.contains('homepage-view') || location.pathname === '/' || location.pathname === '';
-    if(!home || document.getElementById('pk-taxcard')) return;
+    if(document.getElementById('pk-taxcard')) return;
     var css = document.createElement('style');
     css.textContent =
       '#pk-taxcard{background:#fbf6e9;border-radius:10px;padding:30px 40px;box-shadow:0 6px 24px rgba(80,60,20,.08);margin:0 0 40px;text-align:left}' +
@@ -17,7 +17,7 @@
       '#pk-taxcard .pk-leg{display:flex;flex-wrap:wrap;gap:6px 26px;font:400 14px/1.4 Montserrat,sans-serif;color:#4a463d}' +
       '#pk-taxcard .pk-leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}' +
       '#pk-taxcard .pk-leg em{font-style:normal;color:#8c8270}' +
-      '#pk-taxcard .pk-eq{display:flex;flex-wrap:wrap;gap:28px 48px;margin:18px 0 4px}' +
+      '#pk-taxcard .pk-eq{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 48px;margin:18px 0 4px}' +
       '#pk-taxcard .pk-eqb{flex:1 1 220px;max-width:300px}' +
       '#pk-taxcard .pk-waf{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;aspect-ratio:1}' +
       '#pk-taxcard .pk-waf i{display:flex;justify-content:center}' +
@@ -73,7 +73,9 @@
       '<div class="pk-src">Debt source: U.S. Treasury, Debt to the Penny, projected live from the latest daily figure.</div>';
 
     var intro = document.querySelector('.pk-intro');
-    if(intro && intro.parentNode){ intro.parentNode.insertBefore(card, intro.nextSibling); }
+    var bp = home ? null : (document.querySelector('.blog-posts') || document.querySelector('.post-outer-container') || document.querySelector('.post-outer'));
+    if(home && intro && intro.parentNode){ intro.parentNode.insertBefore(card, intro.nextSibling); }
+    else if(bp && bp.parentNode){ bp.parentNode.insertBefore(card, bp); }
     else { var s = document.currentScript || document.querySelector('script[src*="taxday.js"]'); if(s && s.parentNode) s.parentNode.insertBefore(card, s); else return; }
 
     var at = document.getElementById('pk-at');

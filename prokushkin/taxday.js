@@ -23,7 +23,7 @@
       '#pk-taxcard .pk-waf i{border-radius:3px;background:#e8e0cc}' +
       '#pk-taxcard .pk-waf i.on{background:#e9b949}' +
       '#pk-taxcard .pk-x{}' +
-      '#pk-taxcard .pk-photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}' +
+      '#pk-taxcard .pk-photo{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1f2b2f;border-radius:10px}' +
       '#pk-taxcard .pk-live{display:flex;flex-wrap:wrap;gap:20px 48px}' +
       '#pk-taxcard .pk-live>div{flex:1 1 240px}' +
       '#pk-taxcard .pk-live .pk-tv{display:block;font-size:26px;margin:6px 0 2px}' +

@@ -24,6 +24,8 @@
       '#pk-taxcard .pk-waf i b{display:block;width:42%;height:100%;clip-path:polygon(0 0,100% 0,100% 76%,50% 100%,0 76%);background:#e8e0cc}' +
       '#pk-taxcard .pk-waf i.on b{background:linear-gradient(to bottom,#d98c8c 0 11%,#a9a9a9 11% 18%,#e9b949 18% 76%,#e3c79a 76% 91%,#3a3a3a 91%)}' +
       '#pk-taxcard .pk-x{}' +
+      '#pk-taxcard .pk-vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1f2b2f}' +
+      '#pk-taxcard .pk-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}' +
       '#pk-taxcard .pk-photo{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#1f2b2f;border-radius:10px}' +
       '#pk-taxcard .pk-live{display:flex;flex-wrap:wrap;gap:20px 48px}' +
       '#pk-taxcard .pk-live>div{flex:1 1 240px}' +
@@ -61,6 +63,8 @@
       '<div class="pk-eqb"><img class="pk-photo" src="https://cdn.jsdelivr.net/gh/usproblogger/usproblogger.github.io@edb1536f3de0ed34663d23204de0d1e3b3a33d0c/prokushkin/nps-brook-trout.jpg" alt="Brook trout, Great Smoky Mountains National Park" loading="lazy">' +
       '<div class="pk-eqt">Young fish</div><div class="pk-eqs">about 3,500 a month, like this brook trout from Great Smoky Mountains National Park</div><div class="pk-src" style="margin-top:4px">Photo: National Park Service</div></div></div>' +
       '<div class="pk-row"><span class="pk-tn">Or about a million young fish for Illinois lakes and rivers, roughly two and a half weeks of state hatchery stocking.</span></div>' +
+      '<div class="pk-eq"><div class="pk-eqb"><div class="pk-vid"><iframe src="https://www.youtube-nocookie.com/embed/YTAf8ka5f9A" title="Chicago Public Library 150th Anniversary" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="pk-eqt">Chicago Public Library</div><div class="pk-eqs">150 years of stories</div></div>' +
+      '<div class="pk-eqb"><div class="pk-vid"><iframe src="https://www.youtube-nocookie.com/embed/WY6vZwRmqHA" title="Jake Wolf Fish Hatchery: Musky Spawning" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="pk-eqt">Illinois DNR hatchery</div><div class="pk-eqs">where young fish for Illinois lakes and rivers come from</div></div></div>' +
       '<div class="pk-src">Rounded and approximate; early years, pencil and fish counts estimated. Each pencil is 1% of a month of pencils for all branches.</div>' +
       '<hr><div class="pk-live">' +
       '<div><div class="pk-tl">Alex\'s Taxes, Live Estimate</div><span class="pk-tv pk-tick" id="pk-at"></span><span class="pk-tn">a penny about every 40 seconds at the estimated 2027 pace</span></div>' +

@@ -22,6 +22,7 @@
     '#kk .strip{display:flex;gap:14px;overflow-x:auto;padding:0 40px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#4a443d transparent}'+
     '#kk .strip a{flex:0 0 auto;scroll-snap-align:start;cursor:zoom-in}'+
     '#kk .strip img{display:block;height:340px;width:auto;border-radius:2px}'+
+    '#kk .txt{max-width:720px;margin:56px auto 0;padding:0 24px}#kk .txt h2{padding:0;margin-bottom:22px}#kk .txt p{font-size:21px;line-height:1.6;color:#d8cfc2;margin:0 0 18px}#kk .btn{display:inline-block;border:1px solid #c9a86a;color:#c9a86a;padding:12px 22px;font:400 15px Montserrat,Helvetica,Arial,sans-serif;letter-spacing:1px;text-decoration:none}#kk .btn:hover{background:#c9a86a;color:#1b1a19}'+
     '#kk footer{text-align:center;color:#7d7266;font-size:15px;margin-top:50px}'+
     '#kk-lb{position:fixed;inset:0;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9999;cursor:zoom-out}'+
     '#kk-lb img{max-width:94vw;max-height:84vh}'+
@@ -29,10 +30,14 @@
     '@media(max-width:700px){#kk h1{font-size:46px}#kk h2{padding:0 18px;font-size:24px}#kk .strip{padding:0 18px 8px}#kk .strip img{height:240px}#kk nav a{margin:0 8px;font-size:13px}}';
   document.head.appendChild(css);
   var fl=document.createElement('link'); fl.rel='stylesheet'; fl.href='https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Montserrat:wght@400&display=swap'; document.head.appendChild(fl);
-  var h='<header><h1>Kushkin</h1><div class="sub">photographs of Chicago and the Midwest</div><nav>';
-  ROWS.forEach(function(r){h+='<a href="#kk-'+r[1]+'">'+r[0]+'</a>';});
-  h+='</nav></header>';
-  ROWS.forEach(function(r){
+  var P=location.pathname, page=/\/p\/about/.test(P)?'about':(/\/p\/contact/.test(P)?'contact':'home');
+  var h='<header><a href="/" style="text-decoration:none"><h1>Kushkin</h1></a><div class="sub">photographs of Chicago and the Midwest</div><nav><a href="/">Galleries</a><a href="/p/about.html">About</a><a href="/p/contact.html">Contact</a></nav></header>';
+  if(page==='about'){
+    h+='<section class="txt"><h2>About</h2><p>Kushkin is a Chicago photographer drawn to the city\'s quieter moments: L platforms at dusk, warm-lit alleys, lakefront paths and parks in full autumn color.</p><p>Most photos are taken on foot, on the way somewhere, in whatever light the day gives. Several have been shared and well received on Reddit, including a November walk past Wrigley Field.</p><p>Prints and licensing are available through Shutterstock and Adobe Stock.</p></section>';
+  } else if(page==='contact'){
+    h+='<section class="txt"><h2>Contact</h2><p>For prints, licensing or a question about a photo, send a message on Instagram.</p><p><a class="btn" href="https://www.instagram.com/kushkinphotography/" target="_blank" rel="noopener">@kushkinphotography</a></p></section>';
+  }
+  if(page==='home') ROWS.forEach(function(r){
     h+='<section id="kk-'+r[1]+'"><h2>'+r[0]+'</h2><div class="strip">';
     r[2].forEach(function(p){h+='<a href="'+B+p[0]+'.jpg" data-c="'+p[1]+'"><img src="'+B+p[0]+'.jpg" alt="'+p[1]+'" loading="lazy"></a>';});
     h+='</div></section>';
@@ -44,5 +49,5 @@
   kk.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.strip a'); if(!a) return; e.preventDefault(); lb.querySelector('img').src=a.href; lb.querySelector('p').textContent=a.getAttribute('data-c'); lb.style.display='flex';});
   lb.addEventListener('click',function(){lb.style.display='none';});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') lb.style.display='none';});
-  document.title='Kushkin Photography';
+  document.title=page==='home'?'Kushkin Photography':(page==='about'?'About | Kushkin Photography':'Contact | Kushkin Photography');
 })();

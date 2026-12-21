@@ -43,7 +43,7 @@
     r[2].forEach(function(p){h+='<a style="flex:'+AR[p[0]]+' 1 0" href="'+B+p[0]+'.jpg" data-c="'+p[1]+'"><img src="'+B+p[0]+'.jpg" alt="'+p[1]+'" loading="lazy"></a>';});
     h+='</div></section>';
   });
-  h+='<footer>&copy; Kushkin</footer>';
+  h+='<footer><a href="/" style="color:inherit;text-decoration:none">&copy; Kushkin</a></footer>';
   var kk=document.createElement('div'); kk.id='kk'; kk.innerHTML=h;
   var lb=document.createElement('div'); lb.id='kk-lb'; lb.innerHTML='<img alt=""><p></p>';
   document.body.insertBefore(kk,document.body.firstChild); document.body.appendChild(lb);

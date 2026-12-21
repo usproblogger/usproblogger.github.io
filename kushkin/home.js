@@ -1,7 +1,7 @@
 /* Kushkin Photography home: film-strip rows. 2026-12-21 smaller photos */
 (function(){
   if(document.getElementById('kk')) return;
-  var B='https://cdn.jsdelivr.net/gh/usproblogger/usproblogger.github.io@17e0695450397913e32d8d90a12761c21f971347/kushkin/img/';
+  var B='https://cdn.jsdelivr.net/gh/usproblogger/usproblogger.github.io@74fef490d4416eee374b9bffeba09bd49354d52b/kushkin/img/';
   var ROWS=[
     ['Most Loved','loved',[['wrigley','Walking past Wrigley Field in November'],['redline','Red Line over Rogers Park in the fall leaves'],['passage','A warm-lit passage on a blue Chicago night'],['viaduct','Under the viaducts and elevated tracks at dusk']]],
     ['Chicago Streets & Trains','streets',[['wilson','Dusk on the Wilson platform, looking south to the Loop'],['library','Afternoon light inside the Chinatown library'],['divvy','Divvy break on the lakefront, skyline in the haze']]],

@@ -2,18 +2,25 @@
 (function(){
   if(document.getElementById('kk')) return;
   var B='https://cdn.jsdelivr.net/gh/usproblogger/usproblogger.github.io@74fef490d4416eee374b9bffeba09bd49354d52b/kushkin/img/';
+  var GB='https://cdn.jsdelivr.net/gh/usproblogger/usproblogger.github.io@a45910c487e1146fabc800da5a6f9750a082e682/kushkin/gal/';
   var ROWS=[
-    ['Most Loved','loved',[['wrigley','Walking past Wrigley Field in November'],['redline','Red Line over Rogers Park in the fall leaves'],['passage','A warm-lit passage on a blue Chicago night'],['viaduct','Under the viaducts and elevated tracks at dusk']]],
-    ['Chicago Streets & Trains','streets',[['wilson','Dusk on the Wilson platform, looking south to the Loop'],['library','Afternoon light inside the Chinatown library'],['divvy','Divvy break on the lakefront, skyline in the haze']]],
-    ['Parks, Lakes & Autumn','autumn',[['path','Golden afternoon on a Chicago park path'],['marsh','Golden trees by the marsh, late October'],['pond','Fall colors mirrored in a still Chicago pond'],['koi','Koi under the willows in an Illinois pond'],['leaf','Leaf-covered path through the woods']]]
+    ['Most Loved','loved',[['wrigley','Walking past Wrigley Field in November'],['redline','Red Line over Rogers Park in the fall leaves','https://fineartamerica.com/featured/red-line-train-over-rogers-park-in-autumn-kushkin-brown.html'],['passage','A warm-lit passage on a blue Chicago night','https://fineartamerica.com/featured/warm-lit-passage-at-blue-hour-rogers-park-kushkin-brown.html'],['viaduct','Under the viaducts and elevated tracks at dusk','https://fineartamerica.com/featured/glowing-viaduct-tunnel-at-dusk-chicago-kushkin-brown.html']]],
+    ['Chicago Streets & Trains','streets',[['wilson','Dusk on the Wilson platform, looking south to the Loop','https://fineartamerica.com/featured/dusk-on-the-wilson-platform-uptown-chicago-kushkin-brown.html'],['library','Afternoon light inside the Chinatown library','https://fineartamerica.com/featured/afternoon-light-chinatown-library-chicago-kushkin-brown.html'],['divvy','Divvy break on the lakefront, skyline in the haze']]],
+    ['Parks, Lakes & Autumn','autumn',[['path','Golden afternoon on a Chicago park path','https://fineartamerica.com/featured/golden-afternoon-in-warren-park-chicago-kushkin-brown.html'],['marsh','Golden trees by the marsh, late October'],['pond','Fall colors mirrored in a still Chicago pond'],['koi','Koi under the willows in an Illinois pond','https://fineartamerica.com/featured/koi-under-the-willows-midway-village-rockford-kushkin-brown.html'],['leaf','Leaf-covered path through the woods']]],
+    ['L Trains &amp; Platforms','trains',[['g19','Monroe Blue Line platform','https://fineartamerica.com/featured/monroe-blue-line-platform-chicago-loop-kushkin-brown.html'],['g20','Empty Red Line platform as the lights come on','https://fineartamerica.com/featured/empty-red-line-platform-as-the-lights-come-on-kushkin-brown.html'],['g24','Willis Tower in the fog from the L','https://fineartamerica.com/featured/willis-tower-in-the-fog-from-the-l-chicago-kushkin-brown.html']]],
+    ['Lakefront','lake',[['g12','Blue-to-gold horizon over Lake Michigan','https://fineartamerica.com/featured/blue-to-gold-horizon-lake-michigan-kushkin-brown.html'],['g13','Empty beach in December','https://fineartamerica.com/featured/empty-beach-in-december-rogers-park-kushkin-brown.html'],['g10','December wave over the rocks, Rogers Park','https://fineartamerica.com/featured/december-wave-over-the-rocks-rogers-park-kushkin-brown.html'],['g15','Lakefront rocks and leading lines','https://fineartamerica.com/featured/lakefront-rocks-and-leading-lines-chicago-kushkin-brown.html']]],
+    ['Churches','churches',[['g11','St. Ignatius under a December sky','https://fineartamerica.com/featured/st-ignatius-church-under-a-december-sky-kushkin-brown.html'],['g09','Stained glass in a Chicago church','https://fineartamerica.com/featured/stained-glass-window-chicago-church-kushkin-brown.html'],['g14','Bell tower through bare branches','https://fineartamerica.com/featured/bell-tower-through-bare-branches-rogers-park-kushkin-brown.html'],['g16','Looking up at church columns','https://fineartamerica.com/featured/looking-up-at-church-columns-rogers-park-kushkin-brown.html']]],
+    ['Streets &amp; Holidays','alleys',[['g21','Hubcap fence and the old L viaduct','https://fineartamerica.com/featured/hubcap-fence-and-old-l-viaduct-rogers-park-kushkin-brown.html'],['g22','Ivy and fire escapes in a Rogers Park alley','https://fineartamerica.com/featured/ivy-and-fire-escapes-rogers-park-alley-kushkin-brown.html'],['g08','Giant nutcracker at Christkindlmarket','https://fineartamerica.com/featured/giant-nutcracker-at-christkindlmarket-daley-plaza-kushkin-brown.html']]],
+    ['Parks &amp; Nature','nature',[['g17','Great egret in the lily pads','https://fineartamerica.com/featured/great-egret-in-the-lily-pads-lake-katherine-kushkin-brown.html'],['g18','Steel dragonfly catching the sun','https://fineartamerica.com/featured/steel-dragonfly-catching-the-sun-rockford-kushkin-brown.html'],['g23','Lake view from the gazebo','https://fineartamerica.com/featured/lake-view-from-the-gazebo-baumann-park-kushkin-brown.html'],['g25','Fishing pier at West Ridge Nature Park','https://fineartamerica.com/featured/fishing-pier-at-west-ridge-nature-park-kushkin-brown.html']]]
   ];
-  var AR={"wrigley": 1.3333, "redline": 0.75, "passage": 0.7981, "viaduct": 0.7775, "wilson": 1.3333, "library": 1.8913, "divvy": 1.3333, "path": 2.0752, "marsh": 0.7981, "pond": 0.7975, "koi": 0.8769, "leaf": 0.7894};
+  var AR={"wrigley": 1.3333, "redline": 0.75, "passage": 0.7981, "viaduct": 0.7775, "wilson": 1.3333, "library": 1.8913, "divvy": 1.3333, "path": 2.0752, "marsh": 0.7981, "pond": 0.7975, "koi": 0.8769, "leaf": 0.7894, "g01": 0.75, "g02": 0.75, "g03": 0.75, "g04": 1.3333, "g05": 1.7778, "g06": 1.7778, "g07": 1.3333, "g08": 0.5625, "g09": 0.75, "g10": 0.5625, "g11": 1.7778, "g12": 1.7778, "g13": 1.7778, "g14": 0.5625, "g15": 0.5625, "g16": 0.5625, "g17": 0.75, "g18": 0.75, "g19": 1.7778, "g20": 1.3333, "g21": 1.3333, "g22": 1.3333, "g23": 1.3333, "g24": 1.7778, "g25": 1.3333};
   var css=document.createElement('style');
   css.textContent=
     'html,body{background:#1b1a19!important;margin:0}'+
     'body>*:not(#kk):not(#kk-lb):not(script):not(style){display:none!important}'+
     '#kk{color:#f0e9dd;font-family:"EB Garamond",Georgia,serif;max-width:1400px;margin:0 auto;padding:44px 0 30px}'+
     '#kk header{text-align:center;padding:0 20px}'+
+    '#kk-lb .kb{margin-top:12px;padding:10px 22px;border:1px solid #c9a86a;border-radius:999px;color:#f0e9dd;text-decoration:none;font:400 14px Montserrat,Helvetica,Arial,sans-serif;letter-spacing:1px}#kk-lb .kb:hover{background:#c9a86a;color:#1b1a19}'+
     '#kk h1{font:italic 400 64px/1.1 "EB Garamond",Georgia,serif;margin:0;color:#f0e9dd}'+
     '#kk .sub{font-size:20px;color:#a89c8c;margin:10px 0 16px}'+
     '#kk nav a{font:400 14px/1 Montserrat,Helvetica,Arial,sans-serif;letter-spacing:1px;color:#d8cfc2;text-decoration:none;margin:0 14px}'+
@@ -50,14 +57,14 @@
   }
   if(page==='home') ROWS.forEach(function(r){
     h+='<section id="kk-'+r[1]+'"><h2>'+r[0]+'</h2><div class="strip">';
-    r[2].forEach(function(p){h+='<a style="flex:'+AR[p[0]]+' 1 0" href="'+B+p[0]+'.jpg" data-c="'+p[1]+'"><img src="'+B+p[0]+'.jpg" alt="'+p[1]+'" loading="lazy"></a>';});
+    r[2].forEach(function(p){var u=(/^g\d\d$/.test(p[0])?GB:B)+p[0]+'.jpg';h+='<a style="flex:'+AR[p[0]]+' 1 0" href="'+u+'" data-c="'+p[1]+'" data-u="'+(p[2]||'')+'"><img src="'+u+'" alt="'+p[1]+'" loading="lazy"></a>';});
     h+='</div></section>';
   });
   h+='<footer><a href="/" style="color:inherit;text-decoration:none">&copy; Kushkin</a></footer>';
   var kk=document.createElement('div'); kk.id='kk'; kk.innerHTML=h;
-  var lb=document.createElement('div'); lb.id='kk-lb'; lb.innerHTML='<img alt=""><p></p>';
+  var lb=document.createElement('div'); lb.id='kk-lb'; lb.innerHTML='<img alt=""><p></p><a class="kb" target="_blank" rel="noopener" onclick="event.stopPropagation()">Buy this print</a>';
   document.body.insertBefore(kk,document.body.firstChild); document.body.appendChild(lb);
-  kk.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.strip a'); if(!a) return; e.preventDefault(); lb.querySelector('img').src=a.href; lb.querySelector('p').textContent=a.getAttribute('data-c'); lb.style.display='flex';});
+  kk.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.strip a'); if(!a) return; e.preventDefault(); lb.querySelector('img').src=a.href; lb.querySelector('p').textContent=a.getAttribute('data-c'); var kb=lb.querySelector('.kb'),du=a.getAttribute('data-u'); if(du){kb.href=du;kb.style.display='inline-block';}else kb.style.display='none'; lb.style.display='flex';});
   lb.addEventListener('click',function(){lb.style.display='none';});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') lb.style.display='none';});
   document.title=page==='home'?'Kushkin Photography':({about:'About',contact:'Contact',social:'Social',buy:'Buy Prints'}[page]+' | Kushkin Photography');

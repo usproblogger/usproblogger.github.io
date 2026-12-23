@@ -1,4 +1,4 @@
-/* Investment Properties Wanted homepage: ZIP home values (Zillow Home Value Index, free research data, attribution) + cash-offer form. */
+/* Investment Properties Wanted homepage: ZIP home values (Zillow Home Value Index, free research data, attribution) (no lead form). */
 (function(){
 var me=document.currentScript;
 var BASE=me&&me.src?me.src.replace(/home\.js.*$/,''):'/ipw/';
@@ -6,7 +6,6 @@ var BASE=me&&me.src?me.src.replace(/home\.js.*$/,''):'/ipw/';
 var path=location.pathname;
 var isHome=(path==='/'||path===''||/ipwpreview/.test(path))&&!/[?&](q|label|updated-max)=/.test(location.search)&&!document.getElementById('ipw-home');
 if(!isHome)return;
-var LEAD='usproblogger@gmail.com';
 var css="#ipw-home{font-family:Roboto,Helvetica,Arial,sans-serif;color:#222;max-width:760px;margin:0 auto;line-height:1.4}#ipw-home .card{background:#fff;margin:14px 0;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.15)}#ipw-home h2{margin:0 0 6px;font-size:22px}#ipw-home .sub{font-size:14px;color:#666;margin-bottom:12px}#ipw-home input{padding:10px;border:1px solid #ccc;border-radius:4px;font-size:16px;box-sizing:border-box}#ipw-home button{background:#e8711a;color:#fff;border:0;padding:11px 18px;border-radius:4px;font-weight:bold;font-size:16px;cursor:pointer}#ipw-home .big{font-size:40px;font-weight:bold;color:#1f3b4d;margin-top:14px}#ipw-home .lbl{font-size:13px;color:#666}#ipw-home .chg{font-weight:bold;font-size:15px}#ipw-home .up{color:#1b8a3a}#ipw-home .dn{color:#c0392b}#ipw-home .row{display:flex;gap:10px;margin-top:12px}#ipw-home .zc{flex:1;background:#f4f6f8;border-radius:4px;padding:10px;font-size:12px;cursor:pointer}#ipw-home .zc b{display:block;font-size:16px;color:#1f3b4d}#ipw-home .src{font-size:12px;color:#888;margin-top:12px}#ipw-home .src a{color:#888}#ipw-home .msg{font-size:14px;color:#1b8a3a;margin-top:8px}";
 var st=document.createElement('style');st.textContent=css+".ipw-hide .featured-post-snippet,.ipw-hide .post-outer-container,.ipw-hide #FeaturedPost1,.ipw-hide #Blog1,.ipw-hide #PopularPosts1,.ipw-hide .blog-pager{display:none!important}";document.head.appendChild(st);
 document.documentElement.classList.add('ipw-hide');
@@ -15,8 +14,7 @@ var h='<div class="card"><h2>What\u2019s your home worth?</h2><div class="sub">T
 +'<form id="ipw-f" style="display:flex;gap:8px"><input id="ipw-z" inputmode="numeric" maxlength="5" value="60634" style="flex:1" aria-label="ZIP code"><button>Check</button></form>'
 +'<div id="ipw-out"></div><div class="row" id="ipw-ex"></div>'
 +'<div class="src">Home values: <a href="https://www.zillow.com/research/data/" target="_blank" rel="noopener">Zillow Home Value Index (ZHVI)</a>, typical value of homes in the middle price tier.</div></div>'
-+'<div class="card" id="ipw-sell"><h2>Ready to sell?</h2><div class="sub">Get a cash offer. We reply within a day.</div>'
-+'<form id="ipw-lead"><input id="ipw-a" placeholder="Property address" required style="width:100%"><input id="ipw-c" placeholder="Your phone or email" required style="width:100%;margin-top:8px"><button style="width:100%;margin-top:8px">Get my offer</button></form><div class="msg" id="ipw-m"></div></div>';
+;
 var root=document.createElement('div');root.id='ipw-home';root.innerHTML=h;
 var anchor=document.querySelector('#FeaturedPost1')||document.querySelector('#Blog1');
 if(anchor){anchor.parentNode.insertBefore(root,anchor);}else{me.parentNode.insertBefore(root,me);}
@@ -36,7 +34,5 @@ fetch(BASE+'meta.json').then(function(r){return r.json()}).then(function(m){meta
   Array.prototype.forEach.call(document.querySelectorAll('#ipw-ex .zc'),function(d){d.onclick=function(){$('ipw-z').value=d.getAttribute('data-z');show(d.getAttribute('data-z'))}})});
 });
 $('ipw-f').onsubmit=function(e){e.preventDefault();show($('ipw-z').value)};
-$('ipw-lead').onsubmit=function(e){e.preventDefault();var a=$('ipw-a').value,c=$('ipw-c').value;
- location.href='mailto:'+LEAD+'?subject='+encodeURIComponent('Cash offer request: '+a)+'&body='+encodeURIComponent('Property address: '+a+'\nContact: '+c+'\n');
- $('ipw-m').textContent='Thanks! Your email app will open so you can send the request.'};
+
 })();

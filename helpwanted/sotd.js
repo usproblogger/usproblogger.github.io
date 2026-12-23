@@ -1,7 +1,7 @@
 /* Help Wanted NYC - Sign of the Day. Public-domain / CC0 help wanted images from Wikimedia Commons. */
 (function(){
-var CUR=["\"Open for Business – Help Wanted!\" cartoon by Leon Israel, 1911.jpg","'Help Wanted-- Female' Atlantic City tryout ad July 1926.jpg","Adv. in \"Billboard\" (Help Wanted) LCCN2014713264.jpg","Help Wanted, series no. 500, copyright 1909 by A. Blue (NBY 3258).jpg","Help Wanted, series no. 500, copyright 1909 by A. Blue (NBY 7421).jpg","Help Wanted, series no. 500, copyright 1909 by A. Blue (NBY 8794).jpg","Help Wanted - Male (1920) - 1.jpg","Help Wanted - Male (1920) - 2.jpg","Help Wanted Male lobby card.jpg","Help wanted - C.J. Taylor. LCCN2012648510.jpg","Indoor Sports - Looking Over the Help Wanted Columns in the Boarding House.jpg","Lee's Supermarket help wanted sign.jpg","Wanted-Male help; Wanted-Female help LCCN2002719601.jpg","Wolfe-Help-Wanted-Male-1.jpg"];
-var SKIP=/evacuee|NARA - 537668|VHS|Admin help|\.pdf|\.tif/i;
+var CUR=["'Help Wanted-- Female' Atlantic City tryout ad July 1926.jpg", "Adv. in \"Billboard\" (Help Wanted) LCCN2014713264.jpg", "Help Wanted, series no. 500, copyright 1909 by A. Blue (NBY 3258).jpg", "Help Wanted, series no. 500, copyright 1909 by A. Blue (NBY 7421).jpg", "Help Wanted, series no. 500, copyright 1909 by A. Blue (NBY 8794).jpg", "Help Wanted Male lobby card.jpg", "Help wanted - C.J. Taylor. LCCN2012648510.jpg", "Indoor Sports - Looking Over the Help Wanted Columns in the Boarding House.jpg", "Lee's Supermarket help wanted sign.jpg"];
+var SKIP=/evacuee|NARA|VHS|Admin help|Wolfe|Mystery|Male \(1920\)|Wanted-Male help|Leon Israel|\.pdf|\.tif/i;
 var LABELS=["Medium: optimism. On loan from capitalism.","Still accepting applications. Probably.","Salary: competitive with nothing.","Hours: yes.","Benefits: the sign itself.","Experience required: all of it."];
 var el=document.getElementById('hw-sotd');
 if(!el){el=document.createElement('div');el.id='hw-sotd';var s=document.currentScript;s&&s.parentNode.insertBefore(el,s);}
@@ -25,7 +25,7 @@ try{
   Object.keys(d.query.pages).forEach(function(k){var p=d.query.pages[k];var m=(p.imageinfo&&p.imageinfo[0].extmetadata)||{};var l=(m.LicenseShortName||{}).value||'';var t=p.title.replace(/^File:/,'');
    if(/public domain|^cc0|no restrictions/i.test(l)&&!SKIP.test(t))out.push(t);});
   CUR.forEach(function(c){if(out.indexOf(c)<0)out.push(c)});
-  out.sort();if(out.length>CUR.length)show(out,day);
+  var extra=out.filter(function(t){return CUR.indexOf(t)<0});if(extra.length){CUR.push.apply(CUR,extra);}
  }).catch(function(){});
 }catch(e){}
 })();

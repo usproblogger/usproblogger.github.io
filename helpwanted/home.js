@@ -1,6 +1,6 @@
 /* Help Wanted NYC homepage: careers-page layout. Real jobs: NYC Open Data "NYC Jobs" (kpav-sd4t). Signs: public domain via Wikimedia Commons. */
 (function(){
-var BASE=(/github\.io/.test(location.host)?'/helpwanted/':'https://cdn.jsdelivr.net/gh/usproblogger/usproblogger.github.io@main/helpwanted/');
+var BASE=(/github\.io/.test(location.host)?'/helpwanted/':'https://cdn.jsdelivr.net/gh/usproblogger/usproblogger.github.io@166a28f99a48442b996fe7a2ac4d1817f8100871/helpwanted/');
 var path=location.pathname;if(/homepreview/.test(path))path='/';
 var isHome=(path==='/'||path==='')&&!/[?&](q|label|updated-max)=/.test(location.search)&&!document.querySelector('#hw-home');
 function FP(n,w){return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(n)+'?width='+(w||600);}

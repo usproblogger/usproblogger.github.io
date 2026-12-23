@@ -10,7 +10,7 @@ var css=".Header h1,.header-widget h1,.Header .header-widget{visibility:hidden!i
 var st=document.createElement('style');st.textContent=css+".ipw-hide .featured-post-snippet,.ipw-hide .post-outer-container,.ipw-hide #FeaturedPost1,.ipw-hide #Blog1,.ipw-hide #PopularPosts1,.ipw-hide .blog-pager{display:none!important}";document.head.appendChild(st);
 document.documentElement.classList.add('ipw-hide');
 var EX=[['60626','Rogers Park'],['60130','Forest Park'],['60649','South Shore']];
-var h='<div class="card ipw-tbox"><a href="/">Investment Properties Wanted</a></div><div class="card"><h2>What\u2019s your property worth?</h2><div class="sub">Type any U.S. ZIP code</div>'
+var h='<div class="card ipw-tbox"><a href="/">Investment Properties Wanted</a></div><div class="card"><h2>What\u2019s your property worth?</h2>'
 +'<form id="ipw-f" style="display:flex;gap:8px"><input id="ipw-z" inputmode="numeric" maxlength="5" value="60634" style="flex:1" aria-label="ZIP code"><button>Check</button></form>'
 +'<div id="ipw-out"></div><div class="row" id="ipw-ex"></div>'
 +'<div class="src">Home values: <a href="https://www.zillow.com/research/data/" target="_blank" rel="noopener">Zillow Home Value Index (ZHVI)</a>, typical value of homes in the middle price tier.</div></div>'

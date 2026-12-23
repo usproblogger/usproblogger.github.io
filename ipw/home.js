@@ -2,6 +2,7 @@
 (function(){
 var me=document.currentScript;
 var BASE=me&&me.src?me.src.replace(/home\.js.*$/,''):'/ipw/';
+(function(){var g=document.createElement('style');g.textContent=".Attribution .image-attribution,.Attribution .copyright{display:none!important}.Attribution{text-align:left!important}.Attribution .blogger{text-align:left!important}.Attribution .blogger a{font-size:0!important;color:transparent!important;display:inline-block}.Attribution .blogger a svg{display:inline-block!important;margin:0!important}";document.head.appendChild(g);})();
 var path=location.pathname;
 var isHome=(path==='/'||path===''||/ipwpreview/.test(path))&&!/[?&](q|label|updated-max)=/.test(location.search)&&!document.getElementById('ipw-home');
 if(!isHome)return;

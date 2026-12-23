@@ -36,10 +36,10 @@ fetch(BASE+'meta.json').then(function(r){return r.json()}).then(function(m){meta
 $('ipw-f').onsubmit=function(e){e.preventDefault();show($('ipw-z').value)};
 
 
-(function(){var m=location.search.match(/[?&]fix=(\d)/);if(!m)return;var n=+m[1];function go(){var ph=document.querySelector('.bg-photo-container')||document.querySelector('.bg-photo');var hm=document.getElementById('ipw-home');if(!ph||!hm)return setTimeout(go,300);var card=hm.querySelector('.card');var pb=ph.getBoundingClientRect().bottom+scrollY,ct=card.getBoundingClientRect().top+scrollY,cb=card.getBoundingClientRect().bottom+scrollY;var t=document.querySelector('.Header h1');var tb=t?t.getBoundingClientRect().bottom+scrollY:ct;var st=document.createElement('style');
+(function(){var m=location.search.match(/[?&]fix=(\d)/);var n=m?+m[1]:3;if(!n)return;function go(){var ph=document.querySelector('.bg-photo-container')||document.querySelector('.bg-photo');var hm=document.getElementById('ipw-home');if(!ph||!hm)return setTimeout(go,300);var card=hm.querySelector('.card');var pb=ph.getBoundingClientRect().bottom+scrollY,ct=card.getBoundingClientRect().top+scrollY,cb=card.getBoundingClientRect().bottom+scrollY;var t=document.querySelector('.Header h1');var tb=t?t.getBoundingClientRect().bottom+scrollY:ct;var st=document.createElement('style');
 if(n===1){hm.style.marginTop=(pb-ct+24)+'px'}
 else if(n===2){st.textContent='.bg-photo-container,.bg-photo{height:'+(cb+40)+'px!important;max-height:none!important}'}
 else if(n===3){st.textContent='body{background:url('+BASE+'header4.jpg) center 40%/cover fixed!important}.bg-photo-container,.bg-photo,.bg-photo-overlay{display:none!important}.page_body,.page_body .centered,.main_content_container,main,.centered,.page{background:transparent!important}#ipw-home .card{background:rgba(255,255,255,.93)!important;box-shadow:0 6px 30px rgba(0,0,0,.45)!important}'}
 else if(n===4){var h=(tb-(ph.getBoundingClientRect().top+scrollY))+36;st.textContent='.bg-photo-container,.bg-photo{height:'+h+'px!important;min-height:0!important;max-height:'+h+'px!important}';setTimeout(function(){var pb2=ph.getBoundingClientRect().bottom+scrollY,ct2=card.getBoundingClientRect().top+scrollY;if(ct2<pb2+16)hm.style.marginTop=(pb2-ct2+20)+'px'},400)}
-document.head.appendChild(st)}setTimeout(go,1200)})();
+document.head.appendChild(st)}if(n===3){var ph0=document.querySelector('.bg-photo-container')||document.querySelector('.bg-photo');if(ph0&&document.getElementById('ipw-home'))return go()}setTimeout(go,n===3?200:1200)})();
 })();

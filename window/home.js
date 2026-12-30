@@ -129,7 +129,7 @@
         var I = INFO[k];
         return '<div class="gd" id="g-' + k.toLowerCase() + '"><div><img src="' + BASE + I.img + '" alt="' + k + ' window example" loading="lazy"></div><div><h3>' + k + ' windows</h3><div class="small" style="color:#2f4a3a;font-size:1rem">' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each, installed</div><p>' + I.how + '</p>' +
           '<div class="pc"><div><b style="font-weight:normal;color:#3e6450">Good</b><ul>' + I.pros.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div><b style="font-weight:normal;color:#8a5a2b">Watch out</b><ul>' + I.cons.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
-          '<p class="small" style="margin-top:10px"><b>Best for:</b> ' + I.best + '</p><a class="btn green" style="margin-top:6px" href="/#est">Price ' + k.toLowerCase() + ' windows</a></div></div>';
+          '<p class="small" style="margin-top:10px"><b>Best for:</b> ' + I.best + '</p><a class="btn green" style="margin-top:6px" href="/?style=' + encodeURIComponent(k) + '#est">Price ' + k.toLowerCase() + ' windows</a></div></div>';
       }).join('') +
       '<p class="small">Example photos are illustrations. Ready to compare real offers? <a href="/#quote">Get free local quotes</a>.</p></section>' +
       '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026). &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';

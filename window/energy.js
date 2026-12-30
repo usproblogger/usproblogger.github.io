@@ -38,7 +38,7 @@
 
   // Local data: ZIP lookup shared with home page via localStorage
   function getLocal() { try { var x = JSON.parse(localStorage.getItem('uswc_local') || 'null'); if (x && x.hdd != null && x.elec) return x; } catch (e) {} return null; }
-  function j(u) { return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
+  function j(u) { return Promise.race([fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }), new Promise(function (_, rej) { setTimeout(function () { rej('timeout'); }, 9000); })]); }
   function usPrices() {
     if (!KEYS.eia) return Promise.resolve();
     var e = 'https://api.eia.gov/v2/', q = '&frequency=annual&data%5B0%5D=';
@@ -52,7 +52,7 @@
       var p = d.places[0], L = { zip: zip, city: p['place name'], state: p['state abbreviation'], lat: +p.latitude, lon: +p.longitude };
       var y = new Date().getFullYear() - 1, e = 'https://api.eia.gov/v2/', q = '&frequency=annual&data%5B0%5D=';
       return Promise.all([
-        j('https://archive-api.open-meteo.com/v1/archive?latitude=' + L.lat + '&longitude=' + L.lon + '&start_date=' + y + '-01-01&end_date=' + y + '-12-31&daily=temperature_2m_mean&temperature_unit=fahrenheit').then(function (w) { var hd = 0, cd = 0; w.daily.temperature_2m_mean.forEach(function (x) { if (x == null) return; if (x < 65) hd += 65 - x; else cd += x - 65; }); L.hdd = Math.round(hd); L.cdd = Math.round(cd); }),
+        j('https://archive-api.open-meteo.com/v1/archive?latitude=' + L.lat + '&longitude=' + L.lon + '&start_date=' + y + '-01-01&end_date=' + y + '-12-31&daily=temperature_2m_mean&temperature_unit=fahrenheit').then(function (w) { var hd = 0, cd = 0; w.daily.temperature_2m_mean.forEach(function (x) { if (x == null) return; if (x < 65) hd += 65 - x; else cd += x - 65; }); L.hdd = Math.round(hd); L.cdd = Math.round(cd); }).catch(function () { L.hdd = US.hdd; L.cdd = US.cdd; L.approx = 1; }),
         j(e + 'electricity/retail-sales/data/?api_key=' + KEYS.eia + q + 'price&facets%5Bsectorid%5D%5B%5D=RES&facets%5Bstateid%5D%5B%5D=' + L.state + '&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=desc&length=1').then(function (r) { L.elec = +r.response.data[0].price; L.elecYear = r.response.data[0].period; }).catch(function () { L.elec = US.elec; }),
         j(e + 'natural-gas/pri/sum/data/?api_key=' + KEYS.eia + q + 'value&facets%5Bprocess%5D%5B%5D=PRS&facets%5Bduoarea%5D%5B%5D=S' + L.state + '&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=desc&length=1').then(function (r) { L.gas = +r.response.data[0].value; L.gasYear = r.response.data[0].period; }).catch(function () { L.gas = US.gas; })
       ]).then(function () { try { localStorage.setItem('uswc_local', JSON.stringify(L)); } catch (x) {} return L; });
@@ -118,7 +118,7 @@
     if (L) { document.getElementById('p-zip').value = L.zip; }
     addRow({ room: 'Living room', style: 'Double-hung', frame: 'Vinyl', w: 36, h: 60, n: 2 });
     addRow({ room: 'Kitchen', style: 'Casement', frame: 'Vinyl', w: 30, h: 48, n: 1 });
-    document.getElementById('p-add').onclick = function () { addRow({ room: '', style: 'Double-hung', frame: 'Vinyl', w: 36, h: 60, n: 1 }); };
+    document.getElementById('p-add').onclick = function () { addRow({ room: 'Window ' + (rows.filter(Boolean).length + 1), style: 'Double-hung', frame: 'Vinyl', w: 36, h: 60, n: 1 }); };
     ['p-heat', 'p-old'].forEach(function (id) { document.getElementById(id).onchange = run; });
     document.getElementById('p-zip').oninput = function () { var z = this.value.replace(/\D/g, ''); if (z.length === 5) { document.getElementById('p-place').textContent = 'Looking up ' + z + '...'; lookup(z).then(function (x) { cur = x; run(); }).catch(function () { document.getElementById('p-place').textContent = 'ZIP not found. Try another.'; }); } };
     photoSetup();

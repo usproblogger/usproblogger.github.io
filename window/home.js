@@ -67,7 +67,7 @@
     '#uswc .card .v{font-size:1.6rem;color:var(--green);margin:2px 0}',
     '#uswc .mats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}',
     '#uswc .styles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}',
-    '#uswc .st{background:#fffdf7;border:1px solid #d9c9a6;border-radius:4px;padding:10px 6px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s}',
+    '#uswc .st{display:block;background:#fffdf7;border:1px solid #d9c9a6;border-radius:4px;padding:10px 6px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s}',
     '#uswc .st:hover,#uswc .st.on{transform:translateY(-3px);box-shadow:0 8px 16px rgba(60,40,15,.18);border-color:var(--brass)}',
     '#uswc .st svg{width:60px;height:60px}',
     '#uswc .st b{display:block;font-weight:normal;font-size:1.1rem;margin-top:6px}',
@@ -151,7 +151,7 @@
     '<div><div class="facts" id="w-facts"><div class="card"><div class="k">Your area</div><div class="v">Enter a ZIP</div><div class="small">We will show local facts here.</div></div></div>' +
     '<p class="small" id="w-src" style="margin-top:14px"></p></div></div></section>' +
     '<section class="blk" id="styles" style="background:#efe4cc"><h2>Window styles, plainly</h2><p class="sub">Tap a style to see how it works, with photos, pros and cons.</p><div class="styles">' +
-    Object.keys(STYLE).map(function (k) { return '<a class="st" style="text-decoration:none;color:inherit" href="/p/window-styles.html#g-' + k.toLowerCase() + '">' + svgStyle(k) + '<b>' + k + '</b><span>' + STYLE[k][2] + '</span><em>' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each</em></div>'; }).join('') +
+    Object.keys(STYLE).map(function (k) { return '<a class="st" style="text-decoration:none;color:inherit" href="/p/window-styles.html#g-' + k.toLowerCase() + '">' + svgStyle(k) + '<b>' + k + '</b><span>' + STYLE[k][2] + '</span><em>' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each</em></a>'; }).join('') +
     '</div><a class="more" href="/p/window-styles.html">See every style explained, with photos, pros and cons &rarr;</a><h3 style="font-weight:normal;margin:30px 0 10px;color:#2f4a3a">Frame materials</h3><div class="mats">' +
     Object.keys(MAT).map(function (k) { return '<div class="card"><div class="k">' + k + '</div><div class="v" style="font-size:1.2rem">' + money(MAT[k][0]) + ' to ' + money(MAT[k][1]) + '</div><div class="small">' + MAT[k][2] + '</div></div>'; }).join('') +
     '</div></section>' +

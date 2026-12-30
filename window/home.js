@@ -169,6 +169,23 @@
   var MATP = mm && Object.keys(MAT).filter(function (x) { return x.toLowerCase() === mm[1]; })[0];
   function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
   var FOOT = '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026); lifespans are typical ranges. Example photos are illustrations. &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
+
+  var cmb = location.pathname.match(/\/p\/([a-z]+)-([a-z-]+)-windows\.html/) || location.search.match(/[?&]combo=([a-z]+)-([a-z-]+)/);
+  var CF = cmb && Object.keys(MAT).filter(function (x) { return x.toLowerCase() === cmb[1]; })[0];
+  var CS = cmb && Object.keys(STYLE).filter(function (x) { return x.toLowerCase() === cmb[2]; })[0];
+  if (CF && CS) {
+    var I2 = INFO[CS], M2 = MINFO[CF], T2 = TIPS[CS], lo2 = (STYLE[CS][0] + MAT[CF][0]) / 2, hi2 = (STYLE[CS][1] + MAT[CF][1]) / 2;
+    var nm = CF + ' ' + CS.toLowerCase() + ' windows';
+    document.title = CF + ' ' + CS + ' Windows: Cost, Energy, Pros and Cons | US Window Company';
+    var pros2 = [I2.pros[0], M2.pros[0], I2.pros[1], M2.pros[1]], cons2 = [I2.cons[0], M2.cons[0], M2.cons[1]];
+    root.innerHTML = TOP + '<div class="hero" style="min-height:300px;background-image:url(' + BASE + I2.img + ')"><div class="in"><h1>' + nm + '</h1><p>' + money(lo2) + ' to ' + money(hi2) + ' per window, installed. ' + MAT[CF][2] + '</p><a class="btn light" href="/?style=' + encodeURIComponent(CS) + '&mat=' + encodeURIComponent(CF) + '#est">Estimate my cost</a><a class="btn green" href="/#quote">Get free quotes</a></div></div>' +
+      '<section class="blk"><div class="gd"><div><img src="' + BASE + M2.img + '" alt="' + CF + ' frame example" loading="lazy"></div><div><h3>What you get</h3><p>' + I2.how + ' ' + M2.how + '</p><div class="pc"><div><b style="font-weight:normal;color:#3e6450">Good</b>' + ul(pros2) + '</div><div><b style="font-weight:normal;color:#8a5a2b">Watch out</b>' + ul(cons2) + '</div></div><p class="small"><b>Best for:</b> ' + I2.best + '. <b>Climate:</b> ' + M2.climate + '. <b>Upkeep:</b> ' + M2.upkeep + '.</p></div></div>' +
+      '<div id="uswc-combo" data-style="' + CS + '" data-frame="' + CF + '"><p class="small">Loading energy numbers...</p></div>' +
+      '<h2 style="margin-top:30px">Buying tips</h2><div class="tips">' + ul([T2.tips[0], M2.tips[0], T2.tips[1], M2.tips[1]]) + '</div>' +
+      '<p style="margin-top:24px"><a class="btn green" href="/?style=' + encodeURIComponent(CS) + '&mat=' + encodeURIComponent(CF) + '#est">Price ' + nm + ' for my home</a><a class="btn light" href="/p/energy-planner.html">Energy Planner</a></p>' +
+      '<p class="small">More: <a href="/p/' + CS.toLowerCase() + '-windows.html">All ' + CS.toLowerCase() + ' windows</a> &middot; <a href="/p/' + CF.toLowerCase() + '-windows.html">All ' + CF.toLowerCase() + ' frames</a> &middot; <a href="/p/window-styles.html">Compare styles</a> &middot; <a href="/p/frame-materials.html">Compare frames</a></p></section>' + FOOT;
+    return;
+  }
   if (/\/p\/for-pros/.test(location.pathname) || /[?&]view=pros/.test(location.search)) {
     document.title = 'For Pros: Window Code Checker, Rough Opening Calculator, Spec Glossary | US Window Company';
     root.innerHTML = TOP + '<div id="uswc-pros"></div>' + FOOT;

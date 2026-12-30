@@ -14,6 +14,7 @@
   var US = { hdd: 4400, cdd: 1350, elec: 17.0, gas: 15.0, state: 'US', city: 'U.S. average' }; // fallback; refreshed from EIA
   var SHGC = { 'Northern': 'any (0.30 to 0.45 lets in winter sun)', 'North-Central': '0.40 or lower', 'South-Central': '0.23 or lower', 'Southern': '0.23 or lower' };
 
+  function cslug(f, st) { return '/p/' + f.toLowerCase() + '-' + st.toLowerCase() + '-windows.html'; }
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function zoneOf(hdd) { for (var i = 0; i < ZONES.length; i++) if (hdd >= ZONES[i].minHdd) return ZONES[i]; return ZONES[3]; }
@@ -76,7 +77,7 @@
     var old = oldWin('0.55', sq, L, heat);
     rows = list.map(function (r) {
       var e = newWin(r[1], r[2], sq, L, heat);
-      return '<tr><td>' + r[0] + '</td><td>' + e.u.toFixed(2) + (e.star ? ' &#10003;' : '') + '</td><td>' + (e.therms ? Math.round(e.therms) + ' therms + ' : '') + Math.round(e.kwh) + ' kWh</td><td>' + money(e.cost) + '</td><td>' + money(old.cost - e.cost) + '</td><td>' + money(e.lo) + ' to ' + money(e.hi) + '</td></tr>';
+      return '<tr><td><a href="' + cslug(r[2], r[1]) + '">' + r[0] + '</a></td><td>' + e.u.toFixed(2) + (e.star ? ' &#10003;' : '') + '</td><td>' + (e.therms ? Math.round(e.therms) + ' therms + ' : '') + Math.round(e.kwh) + ' kWh</td><td>' + money(e.cost) + '</td><td>' + money(old.cost - e.cost) + '</td><td>' + money(e.lo) + ' to ' + money(e.hi) + '</td></tr>';
     }).join('');
     return '<table class="ct" style="max-width:none"><tr><th>' + (kind === 'style' ? 'Frame' : 'Style') + '</th><th>U-factor</th><th>Energy through it a year</th><th>Energy cost a year</th><th>Saves vs old double-pane</th><th>Installed cost</th></tr>' + rows + '</table>' +
       '<p class="small">One 3 by 5 ft window (15 sq ft) in ' + placeLine(L) + ', ' + z.name + ' zone. &#10003; meets ENERGY STAR (U ' + z.u + ' or lower). Recommended SHGC here: ' + SHGC[z.name] + '. <a href="/p/energy-planner.html">Run your own windows and ZIP</a>.</p>' + proof(L, heat);
@@ -99,7 +100,7 @@
     return [['Most efficient', eff], ['Best value over its life', val], ['Lowest price, ENERGY STAR', low]];
   }
   function bestHTML(L, heat, sqft) {
-    return '<div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">' + best(L, heat, sqft || 15).map(function (b) { var e = b[1]; return '<div class="card"><div class="k">' + b[0] + '</div><div class="v" style="font-size:1.15rem">' + e.frame + ' ' + e.style.toLowerCase() + '</div><div class="small">U ' + e.u.toFixed(2) + ', about ' + money(e.cost) + ' a year in energy per 15 sq ft window, ' + money(e.lo) + ' to ' + money(e.hi) + ' installed, lasts about ' + e.life + ' years.</div></div>'; }).join('') + '</div>';
+    return '<div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">' + best(L, heat, sqft || 15).map(function (b) { var e = b[1]; return '<div class="card"><div class="k">' + b[0] + '</div><div class="v" style="font-size:1.15rem"><a href="' + cslug(e.frame, e.style) + '">' + e.frame + ' ' + e.style.toLowerCase() + '</a></div><div class="small">U ' + e.u.toFixed(2) + ', about ' + money(e.cost) + ' a year in energy per 15 sq ft window, ' + money(e.lo) + ' to ' + money(e.hi) + ' installed, lasts about ' + e.life + ' years.</div></div>'; }).join('') + '</div>';
   }
 
   // Energy Planner page
@@ -144,7 +145,7 @@
     var tot = { now: 0, nw: 0, lo: 0, hi: 0, sq: 0, n: 0 }, body = rows.filter(Boolean).map(function (r) {
       var sq = r.w * r.h / 144, o = oldWin(oldK, sq, L, heat), e = newWin(r.style, r.frame, sq, L, heat), sav = (o.cost - e.cost) * r.n, pay = sav > 0 ? e.mid * r.n / sav : 0;
       tot.now += o.cost * r.n; tot.nw += e.cost * r.n; tot.lo += e.lo * r.n; tot.hi += e.hi * r.n; tot.sq += sq * r.n; tot.n += r.n;
-      return '<tr><td>' + esc(r.room || 'Window') + '<div class="small">' + r.n + ' &times; ' + r.w + '&times;' + r.h + ' in, ' + sq.toFixed(1) + ' sq ft</div></td><td>' + r.frame + ' ' + r.style.toLowerCase() + '</td><td>' + e.u.toFixed(2) + (e.star ? ' &#10003;' : '') + '</td><td>' + (e.therms ? Math.round(e.therms * r.n) + ' therms + ' : '') + Math.round(e.kwh * r.n) + ' kWh</td><td>' + money(o.cost * r.n) + ' &rarr; ' + money(e.cost * r.n) + '</td><td>' + money(sav) + '</td><td>' + money(e.lo * r.n) + ' to ' + money(e.hi * r.n) + '</td><td>' + (pay ? (pay > 60 ? '60+ yrs' : Math.round(pay) + ' yrs') : '-') + '</td></tr>';
+      return '<tr><td>' + esc(r.room || 'Window') + '<div class="small">' + r.n + ' &times; ' + r.w + '&times;' + r.h + ' in, ' + sq.toFixed(1) + ' sq ft</div></td><td><a href="' + cslug(r.frame, r.style) + '">' + r.frame + ' ' + r.style.toLowerCase() + '</a></td><td>' + e.u.toFixed(2) + (e.star ? ' &#10003;' : '') + '</td><td>' + (e.therms ? Math.round(e.therms * r.n) + ' therms + ' : '') + Math.round(e.kwh * r.n) + ' kWh</td><td>' + money(o.cost * r.n) + ' &rarr; ' + money(e.cost * r.n) + '</td><td>' + money(sav) + '</td><td>' + money(e.lo * r.n) + ' to ' + money(e.hi * r.n) + '</td><td>' + (pay ? (pay > 60 ? '60+ yrs' : Math.round(pay) + ' yrs') : '-') + '</td></tr>';
     }).join('');
     var avg = tot.n ? tot.sq / tot.n : 15;
     out.innerHTML = '<h3 class="pl-h">Results</h3><div class="pl-scroll"><table class="ct" style="max-width:none"><tr><th>Window</th><th>New window</th><th>U-factor</th><th>Energy through new a year</th><th>Energy cost a year, now &rarr; new</th><th>Saves a year</th><th>Installed cost</th><th>Payback from energy</th></tr>' + body +
@@ -167,7 +168,7 @@
       '<div class="ex-ctl">' + btn('value', 'Best value') + btn('energy', 'Lowest energy') + btn('price', 'Lowest price') +
       '<label class="small">Max per window: <b id="ex-v">' + money(exMax) + '</b> <input type="range" id="ex-max" min="300" max="3000" step="50" value="' + exMax + '"></label></div>' +
       '<div class="pl-scroll"><table class="ct" style="max-width:none"><tr><th>Option</th><th>U-factor</th><th>Energy cost a year</th><th>Saves a year</th><th>Installed, each</th><th>Lasts</th><th>Cost per year of life</th></tr>' +
-      (all.length ? all.map(function (e, i) { return '<tr' + (i === 0 ? ' style="background:#eef3e8"' : '') + '><td><a href="/p/' + e.frame.toLowerCase() + '-windows.html">' + e.frame + '</a> <a href="/p/' + e.style.toLowerCase() + '-windows.html">' + e.style.toLowerCase() + '</a></td><td>' + e.u.toFixed(2) + (e.star ? ' &#10003;' : '') + '</td><td>' + money(e.cost) + '</td><td>' + money(e.sav) + '</td><td>' + money(e.lo) + ' to ' + money(e.hi) + '</td><td>' + e.life + ' yrs</td><td>' + money(e.yearly) + '</td></tr>'; }).join('') : '<tr><td colspan="7">Nothing starts under that price. Slide the max up.</td></tr>') +
+      (all.length ? all.map(function (e, i) { return '<tr' + (i === 0 ? ' style="background:#eef3e8"' : '') + '><td><a href="' + cslug(e.frame, e.style) + '">' + e.frame + ' ' + e.style.toLowerCase() + '</a></td><td>' + e.u.toFixed(2) + (e.star ? ' &#10003;' : '') + '</td><td>' + money(e.cost) + '</td><td>' + money(e.sav) + '</td><td>' + money(e.lo) + ' to ' + money(e.hi) + '</td><td>' + e.life + ' yrs</td><td>' + money(e.yearly) + '</td></tr>'; }).join('') : '<tr><td colspan="7">Nothing starts under that price. Slide the max up.</td></tr>') +
       '</table></div><p class="small">Cost per year of life = energy a year plus the mid installed price spread over the frame&#39;s typical life.</p>';
   }
   document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-sort]'); if (b) { exSort = b.getAttribute('data-sort'); run(); } });
@@ -208,6 +209,31 @@
     document.getElementById('p-use').disabled = n < 6;
   }
 
+
+  function comboPage(el) {
+    var st = el.getAttribute('data-style'), fr = el.getAttribute('data-frame');
+    var draw = function (L) {
+      var heat = 'gas', z = zoneOf(L.hdd), e = newWin(st, fr, 15, L, heat), oS = oldWin('1.10', 15, L, heat), oD = oldWin('0.55', 15, L, heat);
+      var all = []; Object.keys(STYLE).forEach(function (s) { Object.keys(MAT).forEach(function (f) { var x = newWin(s, f, 15, L, heat); x.s = s; x.f = f; all.push(x); }); });
+      var rankE = all.slice().sort(function (a, b) { return a.cost - b.cost; }).map(function (x) { return x.s + x.f; }).indexOf(st + fr) + 1;
+      var rankV = all.slice().sort(function (a, b) { return a.yearly - b.yearly; }).map(function (x) { return x.s + x.f; }).indexOf(st + fr) + 1;
+      var sameS = Object.keys(MAT).map(function (f) { var x = newWin(st, f, 15, L, heat); return '<tr' + (f === fr ? ' style="background:#eef3e8;font-weight:bold"' : '') + '><td>' + (f === fr ? f : '<a href="' + cslug(f, st) + '">' + f + '</a>') + '</td><td>' + x.u.toFixed(2) + (x.star ? ' &#10003;' : '') + '</td><td>' + money(x.cost) + '</td><td>' + money(x.lo) + ' to ' + money(x.hi) + '</td><td>' + x.life + ' yrs</td></tr>'; }).join('');
+      var sameF = Object.keys(STYLE).map(function (s) { var x = newWin(s, fr, 15, L, heat); return '<tr' + (s === st ? ' style="background:#eef3e8;font-weight:bold"' : '') + '><td>' + (s === st ? s : '<a href="' + cslug(fr, s) + '">' + s + '</a>') + '</td><td>' + x.u.toFixed(2) + (x.star ? ' &#10003;' : '') + '</td><td>' + money(x.cost) + '</td><td>' + money(x.lo) + ' to ' + money(x.hi) + '</td></tr>'; }).join('');
+      var card = function (k, v, s) { return '<div class="card"><div class="k">' + k + '</div><div class="v" style="font-size:1.2rem">' + v + '</div><div class="small">' + s + '</div></div>'; };
+      el.innerHTML = '<h2>Energy and cost in ' + placeLine(L) + '</h2><p class="sub">For one 3 by 5 ft window. <a href="/p/energy-planner.html">Change ZIP or add your own sizes</a>.</p>' +
+        '<div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">' +
+        card('U-factor', e.u.toFixed(2) + (e.star ? ' &#10003;' : ''), e.star ? 'Meets ENERGY STAR for the ' + z.name + ' zone (U ' + z.u + ' or lower).' : 'Above the ENERGY STAR limit of ' + z.u + ' for the ' + z.name + ' zone; ask for better glass.') +
+        card('Energy cost a year', money(e.cost), (e.therms ? Math.round(e.therms) + ' therms gas + ' : '') + Math.round(e.kwh) + ' kWh through this window.') +
+        card('Saves a year', money(oS.cost - e.cost) + ' / ' + money(oD.cost - e.cost), 'Versus single-pane / versus old double-pane.') +
+        card('Installed cost', money(e.lo) + ' to ' + money(e.hi), 'Per window, 2026 national range. Lasts about ' + e.life + ' years.') +
+        card('How it ranks here', '#' + rankE + ' energy, #' + rankV + ' value', 'Out of 30 style and frame pairs for this climate.') + '</div>' +
+        '<h3 class="pl-h">Same style, other frames</h3><div class="pl-scroll"><table class="ct" style="max-width:none"><tr><th>Frame</th><th>U-factor</th><th>Energy a year</th><th>Installed</th><th>Lasts</th></tr>' + sameS + '</table></div>' +
+        '<h3 class="pl-h">Same frame, other styles</h3><div class="pl-scroll"><table class="ct" style="max-width:none"><tr><th>Style</th><th>U-factor</th><th>Energy a year</th><th>Installed</th></tr>' + sameF + '</table></div>' + proof(L, heat);
+    };
+    var L = getLocal(); if (L) return draw(L);
+    usPrices().then(function () { draw(US); });
+  }
+  var ce = document.getElementById('uswc-combo'); if (ce) comboPage(ce);
   window.USWCE = { bestHTML: bestHTML, table: table, newWin: newWin, oldWin: oldWin, zoneOf: zoneOf, proof: proof };
   var pe = document.getElementById('uswc-planner'); if (pe) planner(pe);
   fillTables();

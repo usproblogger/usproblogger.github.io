@@ -91,6 +91,11 @@
     '#uswc .gd .pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}',
     '#uswc .gd ul{margin:4px 0 0 18px;padding:0}',
     '#uswc .toc a{margin-right:14px}',
+    '#uswc table.ct{border-collapse:collapse;width:100%;max-width:640px;background:#fffdf7}',
+    '#uswc table.ct th,#uswc table.ct td{border:1px solid #e0d2b4;padding:9px 12px;text-align:left}',
+    '#uswc table.ct th{background:#2f4a3a;color:#fff;font-weight:normal}',
+    '#uswc .card ul,#uswc ul.tips{margin:6px 0 0 18px;padding:0}',
+    '#uswc ul.tips li{margin:0 0 6px}',
     '@media(max-width:760px){#uswc .top{flex-direction:column}#uswc nav a{margin:0 8px}#uswc .hero h1{font-size:1.9rem}#uswc .bench{grid-template-columns:1fr}#uswc form.q{grid-template-columns:1fr}#uswc .sheet{transform:none}#uswc .mats{grid-template-columns:1fr 1fr}#uswc .styles{grid-template-columns:repeat(3,1fr)}#uswc .gd{grid-template-columns:1fr}}'
   ].join('\n');
   var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
@@ -121,6 +126,34 @@
     'Bay': { img: 'st-bay.jpg', how: 'Three windows set at angles so they push out from the wall, usually a picture window flanked by two that open.', pros: ['Adds a seat or nook and real floor space', 'Light from three directions', 'Big curb appeal'], cons: ['Highest cost and may need extra support', 'More roof and seal work to keep dry'], best: 'Living rooms, dining rooms, breakfast nooks' }
   };
   var TOP = '<div class="top"><a class="brand" href="/">' + logo + 'US Window Company</a><nav><a href="/#est">Cost Estimator</a><a href="/p/window-styles.html">Window Styles</a><a href="/#quote">Free Quote</a><a href="/#faq">Guides</a></nav></div>';
+
+  var TIPS = {
+    'Double-hung': { more: 'Double-hung windows are the default in most American homes built before 1980. Because both sashes move, you can drop the top sash a few inches and raise the bottom one, letting hot air escape high while cool air comes in low. Tilt-in sashes mean no ladder to wash the outside glass.', tips: ['Ask for tilt-in sashes and a full-length balance system', 'Check that the meeting rail locks pull the sashes tight', 'Match the grille pattern to the rest of the house for curb appeal'], sizes: 'Common sizes run 24 to 48 inches wide and 36 to 72 inches tall.' },
+    'Casement': { more: 'Casement windows swing out on side hinges and are pulled tight against the frame when locked, which makes them among the most airtight operable windows. The open sash also acts like a scoop, catching breezes that slide past the house.', tips: ['Check how far the sash swings and what it will hit outside', 'Ask for stainless or coated crank hardware in humid climates', 'Choose a fold-down crank handle so blinds hang straight'], sizes: 'Usually 14 to 36 inches wide per sash; wider openings use a pair.' },
+    'Awning': { more: 'Awning windows hinge at the top and push out at the bottom, so the glass itself sheds rain while the window is open. They are often stacked above or below a picture window to add airflow without giving up the view.', tips: ['Place them high for privacy in bathrooms', 'Pair with a picture window for light plus ventilation', 'Confirm local egress rules before using one in a bedroom'], sizes: 'Often 24 to 48 inches wide and 18 to 36 inches tall.' },
+    'Sliding': { more: 'Sliders move sideways on a track, so there is no crank or balance to wear out. They suit wide, short openings in ranch and mid-century homes and are easy to operate for kids and older adults.', tips: ['Ask for a removable sash so you can clean the outside', 'Look for rollers rather than plastic glides on the track', 'Keep the track clear; dirt is the main cause of sticking'], sizes: 'Typically 36 to 84 inches wide and 24 to 60 inches tall.' },
+    'Picture': { more: 'A picture window is a single fixed pane with no moving parts. That gives the most glass, the clearest view and the tightest seal of any style, and it usually costs the least per square foot of light.', tips: ['Use low-E glass with a lower solar gain on sunny walls', 'Flank it with casements or put an awning below it if you need air', 'Ask about tempered glass near doors and floors'], sizes: 'Can be made very large, often 4 to 8 feet wide.' },
+    'Bay': { more: 'A bay window is three units set at angles, usually a large picture window in the middle and two operable windows on the sides. It pushes out from the wall, adding a seat or a nook and pulling light in from three directions.', tips: ['Ask whether it needs a support cable or knee braces', 'Insulate the seat board and the small roof above', 'Budget for interior trim and a seat cushion'], sizes: 'Commonly 6 to 10 feet wide, projecting 1 to 2 feet.' }
+  };
+  function slug(k) { return k.toLowerCase() + '-windows'; }
+  var pm = location.pathname.match(/\/p\/([a-z-]+)-windows\.html/) || location.search.match(/[?&]type=([a-z-]+)/);
+  var TYPE = pm && Object.keys(STYLE).filter(function (k) { return k.toLowerCase() === pm[1]; })[0];
+  if (TYPE) {
+    var k = TYPE, I = INFO[k], T = TIPS[k], st = STYLE[k];
+    document.title = k + ' Windows: Cost, Pros and Cons | US Window Company';
+    var rows = Object.keys(MAT).map(function (m) { var lo = (st[0] + MAT[m][0]) / 2, hi = (st[1] + MAT[m][1]) / 2; return '<tr><td>' + m + '</td><td>' + money(lo) + ' to ' + money(hi) + '</td><td>' + money(lo * 8) + ' to ' + money(hi * 8) + '</td></tr>'; }).join('');
+    var others = Object.keys(STYLE).filter(function (x) { return x !== k; }).map(function (x) { return '<a href="/p/' + slug(x) + '.html">' + x + '</a>'; }).join(' &middot; ');
+    root.innerHTML = TOP + '<div class="hero" style="min-height:300px;background-image:url(' + BASE + I.img + ')"><div class="in"><h1>' + k + ' windows</h1><p>' + I.how + '</p><a class="btn light" href="/?style=' + encodeURIComponent(k) + '#est">Estimate my cost</a><a class="btn green" href="/#quote">Get free quotes</a></div></div>' +
+      '<section class="blk"><div class="gd" style="grid-template-columns:120px 1fr"><div>' + svgStyle(k) + '</div><div><h3>How they work</h3><p>' + T.more + '</p><p class="small">' + T.sizes + '</p></div></div>' +
+      '<h2>What ' + k.toLowerCase() + ' windows cost</h2><p class="sub">Installed, per window, by frame material. 2026 national ranges; your quote depends on size, glass and access.</p>' +
+      '<table class="ct"><tr><th>Frame</th><th>Per window</th><th>8 windows</th></tr>' + rows + '</table>' +
+      '<div class="facts" style="margin-top:24px"><div class="card"><div class="k">Good</div><ul>' + I.pros.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="card" style="border-left-color:#8a5a2b"><div class="k">Watch out</div><ul>' + I.cons.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="card"><div class="k">Best for</div><p style="margin:6px 0 0">' + I.best + '</p></div></div>' +
+      '<h2 style="margin-top:30px">Buying tips</h2><ul class="tips">' + T.tips.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<p style="margin-top:24px"><a class="btn green" href="/?style=' + encodeURIComponent(k) + '#est">Price ' + k.toLowerCase() + ' windows for my home</a></p>' +
+      '<p class="small">Other styles: ' + others + ' &middot; <a href="/p/window-styles.html">Compare all</a></p></section>' +
+      '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026). Example photos are illustrations. &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
+    return;
+  }
   if (/\/p\/window-styles/.test(location.pathname) || /[?&]view=styles/.test(location.search)) {
     document.title = 'Window Styles Explained | US Window Company';
     root.innerHTML = TOP + '<section class="blk"><h2>Window styles, explained</h2><p class="sub">How each one works, what it costs installed, and where it shines. Prices are 2026 national ranges per window.</p><p class="toc small">' +
@@ -129,7 +162,7 @@
         var I = INFO[k];
         return '<div class="gd" id="g-' + k.toLowerCase() + '"><div><img src="' + BASE + I.img + '" alt="' + k + ' window example" loading="lazy"></div><div><h3>' + k + ' windows</h3><div class="small" style="color:#2f4a3a;font-size:1rem">' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each, installed</div><p>' + I.how + '</p>' +
           '<div class="pc"><div><b style="font-weight:normal;color:#3e6450">Good</b><ul>' + I.pros.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div><b style="font-weight:normal;color:#8a5a2b">Watch out</b><ul>' + I.cons.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
-          '<p class="small" style="margin-top:10px"><b>Best for:</b> ' + I.best + '</p><a class="btn green" style="margin-top:6px" href="/?style=' + encodeURIComponent(k) + '#est">Price ' + k.toLowerCase() + ' windows</a></div></div>';
+          '<p class="small" style="margin-top:10px"><b>Best for:</b> ' + I.best + '</p><a class="btn light" style="margin-top:6px" href="/p/' + k.toLowerCase() + '-windows.html">Full ' + k.toLowerCase() + ' guide</a><a class="btn green" style="margin-top:6px" href="/?style=' + encodeURIComponent(k) + '#est">Price ' + k.toLowerCase() + ' windows</a></div></div>';
       }).join('') +
       '<p class="small">Example photos are illustrations. Ready to compare real offers? <a href="/#quote">Get free local quotes</a>.</p></section>' +
       '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026). &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
@@ -151,7 +184,7 @@
     '<div><div class="facts" id="w-facts"><div class="card"><div class="k">Your area</div><div class="v">Enter a ZIP</div><div class="small">We will show local facts here.</div></div></div>' +
     '<p class="small" id="w-src" style="margin-top:14px"></p></div></div></section>' +
     '<section class="blk" id="styles" style="background:#efe4cc"><h2>Window styles, plainly</h2><p class="sub">Tap a style to see how it works, with photos, pros and cons.</p><div class="styles">' +
-    Object.keys(STYLE).map(function (k) { return '<a class="st" style="text-decoration:none;color:inherit" href="/p/window-styles.html#g-' + k.toLowerCase() + '">' + svgStyle(k) + '<b>' + k + '</b><span>' + STYLE[k][2] + '</span><em>' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each</em></a>'; }).join('') +
+    Object.keys(STYLE).map(function (k) { return '<a class="st" style="text-decoration:none;color:inherit" href="/p/' + k.toLowerCase() + '-windows.html">' + svgStyle(k) + '<b>' + k + '</b><span>' + STYLE[k][2] + '</span><em>' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each</em></a>'; }).join('') +
     '</div><a class="more" href="/p/window-styles.html">See every style explained, with photos, pros and cons &rarr;</a><h3 style="font-weight:normal;margin:30px 0 10px;color:#2f4a3a">Frame materials</h3><div class="mats">' +
     Object.keys(MAT).map(function (k) { return '<div class="card"><div class="k">' + k + '</div><div class="v" style="font-size:1.2rem">' + money(MAT[k][0]) + ' to ' + money(MAT[k][1]) + '</div><div class="small">' + MAT[k][2] + '</div></div>'; }).join('') +
     '</div></section>' +

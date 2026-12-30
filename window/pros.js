@@ -106,7 +106,7 @@
   }
   addRow(); addRow();
   v('s-add').onclick = addRow;
-  v('s-date').value = new Date().toISOString().slice(0, 10);
+  var dd = new Date(); v('s-date').value = dd.getFullYear() + '-' + ('0' + (dd.getMonth() + 1)).slice(-2) + '-' + ('0' + dd.getDate()).slice(-2);
   v('s-print').onclick = function () {
     var rows = [].map.call(v('s-rows').querySelectorAll('tr'), function (tr) { return '<tr>' + [].map.call(tr.querySelectorAll('input'), function (i) { return '<td>' + esc(i.value) + '</td>'; }).join('') + '</tr>'; }).join('');
     var w = window.open('', '_blank'); if (!w) return alert('Allow pop-ups to print the schedule.');

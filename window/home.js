@@ -150,8 +150,8 @@
     '<p class="small" style="margin:10px 0 0">Ranges blend the style and the frame material. Custom sizes, upper floors and rotted frames cost more. Always get 2 to 3 written quotes.</p></div>' +
     '<div><div class="facts" id="w-facts"><div class="card"><div class="k">Your area</div><div class="v">Enter a ZIP</div><div class="small">We will show local facts here.</div></div></div>' +
     '<p class="small" id="w-src" style="margin-top:14px"></p></div></div></section>' +
-    '<section class="blk" id="styles" style="background:#efe4cc"><h2>Window styles, plainly</h2><p class="sub">Tap a style to price it in the worksheet.</p><div class="styles">' +
-    Object.keys(STYLE).map(function (k) { return '<div class="st" data-s="' + k + '">' + svgStyle(k) + '<b>' + k + '</b><span>' + STYLE[k][2] + '</span><em>' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each</em></div>'; }).join('') +
+    '<section class="blk" id="styles" style="background:#efe4cc"><h2>Window styles, plainly</h2><p class="sub">Tap a style to see how it works, with photos, pros and cons.</p><div class="styles">' +
+    Object.keys(STYLE).map(function (k) { return '<a class="st" style="text-decoration:none;color:inherit" href="/p/window-styles.html#g-' + k.toLowerCase() + '">' + svgStyle(k) + '<b>' + k + '</b><span>' + STYLE[k][2] + '</span><em>' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each</em></div>'; }).join('') +
     '</div><a class="more" href="/p/window-styles.html">See every style explained, with photos, pros and cons &rarr;</a><h3 style="font-weight:normal;margin:30px 0 10px;color:#2f4a3a">Frame materials</h3><div class="mats">' +
     Object.keys(MAT).map(function (k) { return '<div class="card"><div class="k">' + k + '</div><div class="v" style="font-size:1.2rem">' + money(MAT[k][0]) + ' to ' + money(MAT[k][1]) + '</div><div class="small">' + MAT[k][2] + '</div></div>'; }).join('') +
     '</div></section>' +
@@ -225,9 +225,6 @@
   }
   ['w-n', 'w-s', 'w-m', 'w-o'].forEach(function (id) { $(id).addEventListener('input', calc); $(id).addEventListener('change', calc); });
   $('w-z').addEventListener('input', function () { var z = this.value.replace(/\D/g, ''); if (z.length === 5) lookup(z); });
-  Array.prototype.forEach.call(root.querySelectorAll('.st'), function (el) {
-    el.addEventListener('click', function () { $('w-s').value = el.getAttribute('data-s'); calc(); document.getElementById('est').scrollIntoView({ behavior: 'smooth' }); });
-  });
   $('q-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var fd = new FormData(this), body = new URLSearchParams();
@@ -237,5 +234,6 @@
       $('q-wrap').innerHTML = '<div class="ok">Thank you. Your request is in. A local installer may reach out with a written quote. Compare at least two, and ask for the U-factor and warranty in writing.</div>';
     });
   });
+  var ps = (location.search.match(/[?&]style=([^&]+)/) || [])[1]; if (ps && STYLE[decodeURIComponent(ps)]) $('w-s').value = decodeURIComponent(ps);
   calc();
 })();

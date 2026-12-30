@@ -66,13 +66,13 @@
     '#uswc .card .k{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--oak)}',
     '#uswc .card .v{font-size:1.6rem;color:var(--green);margin:2px 0}',
     '#uswc .mats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}',
-    '#uswc .styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}',
-    '#uswc .st{background:#fffdf7;border:1px solid #d9c9a6;border-radius:4px;padding:14px 12px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s}',
+    '#uswc .styles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}',
+    '#uswc .st{background:#fffdf7;border:1px solid #d9c9a6;border-radius:4px;padding:10px 6px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s}',
     '#uswc .st:hover,#uswc .st.on{transform:translateY(-3px);box-shadow:0 8px 16px rgba(60,40,15,.18);border-color:var(--brass)}',
-    '#uswc .st svg{width:84px;height:84px}',
+    '#uswc .st svg{width:60px;height:60px}',
     '#uswc .st b{display:block;font-weight:normal;font-size:1.1rem;margin-top:6px}',
-    '#uswc .st span{display:block;font-size:.82rem;color:#6a5a46;margin-top:4px}',
-    '#uswc .st em{display:block;font-style:normal;color:var(--green2);margin-top:6px;font-size:.9rem}',
+    '#uswc .st span{display:none}','#uswc .more{display:inline-block;margin-top:16px;font-size:1.05rem}',
+    '#uswc .st em{display:block;font-style:normal;color:var(--green2);margin-top:4px;font-size:.8rem}',
     '#uswc .wood{background:linear-gradient(90deg,#7a4e25,#9b6a3a 20%,#85572b 45%,#a5733f 70%,#7e5129);color:#f8ecd2}',
     '#uswc .wood h2{color:#fff3d6}',
     '#uswc .wood .sub{color:#f1dfba}',
@@ -85,7 +85,13 @@
     '#uswc .faq summary{cursor:pointer;font-size:1.08rem}',
     '#uswc footer.ft{background:#2b2219;color:#d9c8a6;padding:22px 5%;font-size:.85rem}',
     '#uswc footer.ft a{color:#e8cf95}',
-    '@media(max-width:760px){#uswc .top{flex-direction:column}#uswc nav a{margin:0 8px}#uswc .hero h1{font-size:1.9rem}#uswc .bench{grid-template-columns:1fr}#uswc form.q{grid-template-columns:1fr}#uswc .sheet{transform:none}#uswc .mats{grid-template-columns:1fr 1fr}}'
+    '#uswc .gd{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start;background:#fffdf7;border:1px solid #e0d2b4;border-radius:4px;padding:18px;margin:0 0 22px;box-shadow:0 3px 8px rgba(60,40,15,.08)}',
+    '#uswc .gd img{width:100%;border-radius:3px;display:block}',
+    '#uswc .gd h3{margin:0 0 4px;font-weight:normal;font-size:1.5rem;color:var(--green)}',
+    '#uswc .gd .pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}',
+    '#uswc .gd ul{margin:4px 0 0 18px;padding:0}',
+    '#uswc .toc a{margin-right:14px}',
+    '@media(max-width:760px){#uswc .top{flex-direction:column}#uswc nav a{margin:0 8px}#uswc .hero h1{font-size:1.9rem}#uswc .bench{grid-template-columns:1fr}#uswc form.q{grid-template-columns:1fr}#uswc .sheet{transform:none}#uswc .mats{grid-template-columns:1fr 1fr}#uswc .styles{grid-template-columns:repeat(3,1fr)}#uswc .gd{grid-template-columns:1fr}}'
   ].join('\n');
   var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
 
@@ -106,8 +112,32 @@
 
   var logo = '<svg width="34" height="34" viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="2" fill="#f3e6c8" stroke="#b8913a" stroke-width="3"/><rect x="8" y="8" width="24" height="24" fill="#6e4520"/><line x1="20" y1="8" x2="20" y2="32" stroke="#f3e6c8" stroke-width="3"/><line x1="8" y1="20" x2="32" y2="20" stroke="#f3e6c8" stroke-width="3"/></svg>';
 
+  var INFO = {
+    'Double-hung': { img: 'st-double-hung.jpg', how: 'Two sashes that both slide up and down. Most tilt inward so you can wash the outside glass from inside the house.', pros: ['Fits almost any traditional home', 'Open top for warm air out, bottom for cool air in', 'Easy to clean from inside'], cons: ['More moving parts and seals than fixed glass', 'Hard to open over a counter'], best: 'Bedrooms, living rooms, older and historic homes' },
+    'Casement': { img: 'st-casement.jpg', how: 'One sash hinged on the side that swings outward with a crank, like a door.', pros: ['Seals tightly when closed, so very efficient', 'Opens fully to catch side breezes', 'Easy to crank over a sink or counter'], cons: ['Sash can hit decks, walkways or bushes', 'Crank hardware wears over time'], best: 'Kitchens, over counters, hard-to-reach spots' },
+    'Awning': { img: 'st-awning.jpg', how: 'Hinged at the top and swings outward from the bottom, forming a little roof over the opening.', pros: ['Can stay open in light rain', 'Good privacy when set high on a wall', 'Tight seal like a casement'], cons: ['Smaller openings, not for emergency exit', 'Screens sit inside'], best: 'Bathrooms, basements, above other windows' },
+    'Sliding': { img: 'st-sliding.jpg', how: 'Sashes glide sideways on a track. One side moves, or both.', pros: ['Simple, few parts, easy to use', 'Great for wide, short openings', 'Does not swing into the yard'], cons: ['Only half the window opens', 'Tracks collect dirt and need cleaning'], best: 'Ranch homes, bedrooms, basements, modern styles' },
+    'Picture': { img: 'st-picture.jpg', how: 'One big pane of fixed glass. It does not open at all.', pros: ['Most light and the best view', 'Best seal and lowest cost per square foot', 'No hardware to break'], cons: ['No airflow', 'Large glass can heat a room in summer sun'], best: 'Living rooms with a view, stairwells, beside operable windows' },
+    'Bay': { img: 'st-bay.jpg', how: 'Three windows set at angles so they push out from the wall, usually a picture window flanked by two that open.', pros: ['Adds a seat or nook and real floor space', 'Light from three directions', 'Big curb appeal'], cons: ['Highest cost and may need extra support', 'More roof and seal work to keep dry'], best: 'Living rooms, dining rooms, breakfast nooks' }
+  };
+  var TOP = '<div class="top"><a class="brand" href="/">' + logo + 'US Window Company</a><nav><a href="/#est">Cost Estimator</a><a href="/p/window-styles.html">Window Styles</a><a href="/#quote">Free Quote</a><a href="/#faq">Guides</a></nav></div>';
+  if (/\/p\/window-styles/.test(location.pathname) || /[?&]view=styles/.test(location.search)) {
+    document.title = 'Window Styles Explained | US Window Company';
+    root.innerHTML = TOP + '<section class="blk"><h2>Window styles, explained</h2><p class="sub">How each one works, what it costs installed, and where it shines. Prices are 2026 national ranges per window.</p><p class="toc small">' +
+      Object.keys(STYLE).map(function (k) { return '<a href="#g-' + k.toLowerCase() + '">' + k + '</a>'; }).join('') + '</p>' +
+      Object.keys(STYLE).map(function (k) {
+        var I = INFO[k];
+        return '<div class="gd" id="g-' + k.toLowerCase() + '"><div><img src="' + BASE + I.img + '" alt="' + k + ' window example" loading="lazy"></div><div><h3>' + k + ' windows</h3><div class="small" style="color:#2f4a3a;font-size:1rem">' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each, installed</div><p>' + I.how + '</p>' +
+          '<div class="pc"><div><b style="font-weight:normal;color:#3e6450">Good</b><ul>' + I.pros.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div><b style="font-weight:normal;color:#8a5a2b">Watch out</b><ul>' + I.cons.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
+          '<p class="small" style="margin-top:10px"><b>Best for:</b> ' + I.best + '</p><a class="btn green" style="margin-top:6px" href="/#est">Price ' + k.toLowerCase() + ' windows</a></div></div>';
+      }).join('') +
+      '<p class="small">Example photos are illustrations. Ready to compare real offers? <a href="/#quote">Get free local quotes</a>.</p></section>' +
+      '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026). &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
+    return;
+  }
+
   root.innerHTML =
-    '<div class="top"><a class="brand" href="/">' + logo + 'US Window Company</a><nav><a href="#est">Cost Estimator</a><a href="#styles">Window Styles</a><a href="#quote">Free Quote</a><a href="#faq">Guides</a></nav></div>' +
+    TOP.replace('/#est','#est').replace('/#quote','#quote').replace('/#faq','#faq') +
     '<div class="hero" style="background-image:url(' + BASE + 'hero.jpg)"><div class="in"><h1>Windows built to last, explained simply</h1><p>Know what new windows should cost in your town, which style fits your home, and what they will save you, before anyone knocks on your door.</p><a class="btn light" href="#est">Estimate my cost</a><a class="btn green" href="#quote">Get free quotes</a></div></div>' +
     '<section class="blk" id="est"><h2>What will new windows cost?</h2><p class="sub">Installed prices per window from 2026 national cost data. Enter your ZIP and we look up your climate, energy prices and the age of homes near you.</p>' +
     '<div class="bench"><div class="sheet"><h3>Window Worksheet</h3>' +
@@ -122,7 +152,7 @@
     '<p class="small" id="w-src" style="margin-top:14px"></p></div></div></section>' +
     '<section class="blk" id="styles" style="background:#efe4cc"><h2>Window styles, plainly</h2><p class="sub">Tap a style to price it in the worksheet.</p><div class="styles">' +
     Object.keys(STYLE).map(function (k) { return '<div class="st" data-s="' + k + '">' + svgStyle(k) + '<b>' + k + '</b><span>' + STYLE[k][2] + '</span><em>' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each</em></div>'; }).join('') +
-    '</div><h3 style="font-weight:normal;margin:30px 0 10px;color:#2f4a3a">Frame materials</h3><div class="mats">' +
+    '</div><a class="more" href="/p/window-styles.html">See every style explained, with photos, pros and cons &rarr;</a><h3 style="font-weight:normal;margin:30px 0 10px;color:#2f4a3a">Frame materials</h3><div class="mats">' +
     Object.keys(MAT).map(function (k) { return '<div class="card"><div class="k">' + k + '</div><div class="v" style="font-size:1.2rem">' + money(MAT[k][0]) + ' to ' + money(MAT[k][1]) + '</div><div class="small">' + MAT[k][2] + '</div></div>'; }).join('') +
     '</div></section>' +
     '<section class="blk wood" id="quote"><h2>Get free local quotes</h2><p class="sub">No pressure, no obligation. Tell us about your windows and local installers can follow up with written quotes.</p><div id="q-wrap"><form class="q" id="q-form">' +

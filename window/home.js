@@ -97,6 +97,7 @@
     '#uswc .pl-top{display:flex;flex-wrap:wrap;gap:16px}',
     '#uswc .pl-top label{display:flex;flex-direction:column;font-size:.9rem;color:#5a4a38}',
     '#uswc .pl-top input,#uswc .pl-top select,#uswc .pl-row input,#uswc .pl-row select{font:inherit;padding:7px 9px;border:1px solid #cdb98f;border-radius:3px;background:#fffdf7}',
+    '#uswc table.sch input{width:100%;min-width:56px;font:inherit;font-size:.85rem;padding:4px;border:1px solid #e0d2b4;background:#fff}',
     '#uswc .pl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fffdf7;border:1px solid #e0d2b4;border-radius:4px;padding:10px;margin:0 0 8px}',
     '#uswc .pl-row .r-room{width:130px}#uswc .pl-row input[type=number]{width:70px}',
     '#uswc .pl-row .btn{margin:0;padding:7px 12px;font-size:.9rem}',
@@ -142,7 +143,7 @@
     'Picture': { img: 'st-picture.jpg', how: 'One big pane of fixed glass. It does not open at all.', pros: ['Most light and the best view', 'Best seal and lowest cost per square foot', 'No hardware to break'], cons: ['No airflow', 'Large glass can heat a room in summer sun'], best: 'Living rooms with a view, stairwells, beside operable windows' },
     'Bay': { img: 'st-bay.jpg', how: 'Three windows set at angles so they push out from the wall, usually a picture window flanked by two that open.', pros: ['Adds a seat or nook and real floor space', 'Light from three directions', 'Big curb appeal'], cons: ['Highest cost and may need extra support', 'More roof and seal work to keep dry'], best: 'Living rooms, dining rooms, breakfast nooks' }
   };
-  var TOP = '<div class="top"><a class="brand" href="/">' + logo + 'US Window Company</a><nav><a href="/#est">Cost Estimator</a><a href="/p/window-styles.html">Window Styles</a><a href="/p/frame-materials.html">Frame Materials</a><a href="/p/energy-planner.html">Energy Planner</a><a href="/#quote">Free Quote</a><a href="/#faq">Guides</a></nav></div>';
+  var TOP = '<div class="top"><a class="brand" href="/">' + logo + 'US Window Company</a><nav><a href="/#est">Cost Estimator</a><a href="/p/window-styles.html">Window Styles</a><a href="/p/frame-materials.html">Frame Materials</a><a href="/p/energy-planner.html">Energy Planner</a><a href="/p/for-pros.html">For Pros</a><a href="/#quote">Free Quote</a><a href="/#faq">Guides</a></nav></div>';
 
   var TIPS = {
     'Double-hung': { more: 'Double-hung windows are the default in most American homes built before 1980. Because both sashes move, you can drop the top sash a few inches and raise the bottom one, letting hot air escape high while cool air comes in low. Tilt-in sashes mean no ladder to wash the outside glass.', tips: ['Ask for tilt-in sashes and a full-length balance system', 'Check that the meeting rail locks pull the sashes tight', 'Match the grille pattern to the rest of the house for curb appeal'], sizes: 'Common sizes run 24 to 48 inches wide and 36 to 72 inches tall.' },
@@ -168,6 +169,12 @@
   var MATP = mm && Object.keys(MAT).filter(function (x) { return x.toLowerCase() === mm[1]; })[0];
   function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
   var FOOT = '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026); lifespans are typical ranges. Example photos are illustrations. &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
+  if (/\/p\/for-pros/.test(location.pathname) || /[?&]view=pros/.test(location.search)) {
+    document.title = 'For Pros: Window Code Checker, Rough Opening Calculator, Spec Glossary | US Window Company';
+    root.innerHTML = TOP + '<div id="uswc-pros"></div>' + FOOT;
+    var ps2 = document.createElement('script'); ps2.src = BASE + 'pros.js'; document.body.appendChild(ps2);
+    return;
+  }
   if (/\/p\/energy-planner/.test(location.pathname) || /[?&]view=planner/.test(location.search)) {
     document.title = 'Window Energy Planner: Cost and Savings by ZIP | US Window Company';
     root.innerHTML = TOP + '<div id="uswc-planner"></div>' + FOOT;

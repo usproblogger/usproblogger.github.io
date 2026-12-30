@@ -125,7 +125,7 @@
     'Picture': { img: 'st-picture.jpg', how: 'One big pane of fixed glass. It does not open at all.', pros: ['Most light and the best view', 'Best seal and lowest cost per square foot', 'No hardware to break'], cons: ['No airflow', 'Large glass can heat a room in summer sun'], best: 'Living rooms with a view, stairwells, beside operable windows' },
     'Bay': { img: 'st-bay.jpg', how: 'Three windows set at angles so they push out from the wall, usually a picture window flanked by two that open.', pros: ['Adds a seat or nook and real floor space', 'Light from three directions', 'Big curb appeal'], cons: ['Highest cost and may need extra support', 'More roof and seal work to keep dry'], best: 'Living rooms, dining rooms, breakfast nooks' }
   };
-  var TOP = '<div class="top"><a class="brand" href="/">' + logo + 'US Window Company</a><nav><a href="/#est">Cost Estimator</a><a href="/p/window-styles.html">Window Styles</a><a href="/#quote">Free Quote</a><a href="/#faq">Guides</a></nav></div>';
+  var TOP = '<div class="top"><a class="brand" href="/">' + logo + 'US Window Company</a><nav><a href="/#est">Cost Estimator</a><a href="/p/window-styles.html">Window Styles</a><a href="/p/frame-materials.html">Frame Materials</a><a href="/#quote">Free Quote</a><a href="/#faq">Guides</a></nav></div>';
 
   var TIPS = {
     'Double-hung': { more: 'Double-hung windows are the default in most American homes built before 1980. Because both sashes move, you can drop the top sash a few inches and raise the bottom one, letting hot air escape high while cool air comes in low. Tilt-in sashes mean no ladder to wash the outside glass.', tips: ['Ask for tilt-in sashes and a full-length balance system', 'Check that the meeting rail locks pull the sashes tight', 'Match the grille pattern to the rest of the house for curb appeal'], sizes: 'Common sizes run 24 to 48 inches wide and 36 to 72 inches tall.' },
@@ -138,6 +138,43 @@
   function slug(k) { return k.toLowerCase() + '-windows'; }
   var pm = location.pathname.match(/\/p\/([a-z-]+)-windows\.html/) || location.search.match(/[?&]type=([a-z-]+)/);
   var TYPE = pm && Object.keys(STYLE).filter(function (k) { return k.toLowerCase() === pm[1]; })[0];
+
+  var MINFO = {
+    'Vinyl': { img: 'mt-vinyl.jpg', life: '20 to 40 years', upkeep: 'Very low: wash with soap and water', climate: 'Most climates; very hot sun can warp dark colors', how: 'Vinyl frames are extruded PVC with hollow chambers inside that trap air for insulation. They never need paint, and they are the most common replacement window in the US.', pros: ['Lowest cost for good efficiency', 'No painting, no rot', 'Wide choice of styles and sizes'], cons: ['Few color options, hard to paint', 'Can expand and contract in extreme heat', 'Bulkier frames than fiberglass or aluminum'], tips: ['Ask for welded corners, not screwed', 'Look for multi-chamber frames and foam fill', 'Choose white or light colors in hot, sunny spots'] },
+    'Aluminum': { img: 'mt-aluminum.jpg', life: '20 to 30 years', upkeep: 'Low: check seals and finish', climate: 'Mild and coastal climates; less ideal in cold winters', how: 'Aluminum frames are strong and thin, so they hold big panes with slim sightlines. Metal conducts heat, so good ones use a thermal break, a plastic strip that separates the inside from the outside.', pros: ['Slim, modern look and big glass', 'Strong and light', 'Durable powder-coat finishes'], cons: ['Loses more heat than other frames', 'Can sweat or frost in cold weather', 'Can dent'], tips: ['Insist on thermally broken frames', 'Check the U-factor against ENERGY STAR for your zone', 'Ask about salt-air rated finishes near the coast'] },
+    'Fiberglass': { img: 'mt-fiberglass.jpg', life: '30 to 50 years', upkeep: 'Low: repaint only if you want a new color', climate: 'All climates, including very hot and very cold', how: 'Fiberglass frames are glass fibers set in resin. They expand and contract at almost the same rate as the glass, so seals stay tight through hot summers and cold winters.', pros: ['Very stable and energy efficient', 'Strong, so frames can be slimmer than vinyl', 'Can be painted'], cons: ['Costs more than vinyl', 'Fewer installers and brands', 'Factory colors can be limited'], tips: ['Ask whether the frame is fully fiberglass or a blend', 'Choose a factory finish for the longest-lasting color', 'Compare at least two brands, since prices vary widely'] },
+    'Composite': { img: 'mt-composite.jpg', life: '30 to 50 years', upkeep: 'Low', climate: 'All climates', how: 'Composite frames blend wood fibers with polymers or resins. They give the look and stiffness of wood without the rot, and many have a wood-grain finish.', pros: ['Wood look without rot or insects', 'Stable and efficient', 'Low maintenance'], cons: ['Wide price range by brand', 'Not quite the feel of real wood', 'Repairs can be harder than wood'], tips: ['Ask exactly what the composite is made of', 'Check the warranty on the finish, not just the frame', 'Get quotes from more than one brand'] },
+    'Wood': { img: 'mt-wood.jpg', life: '30 years or more with care', upkeep: 'Higher: paint or stain every few years', climate: 'Cold climates insulate well; protect from constant moisture', how: 'Wood frames insulate naturally and suit traditional and historic homes. Many new wood windows have aluminum or vinyl cladding outside, so the weather side needs little care while the inside stays real wood.', pros: ['Warm, classic look inside', 'Good natural insulation', 'Can be repaired and refinished'], cons: ['Highest upkeep', 'Can rot if water gets in', 'Costs more'], tips: ['Consider clad wood for less exterior upkeep', 'Keep paint and caulk in good shape', 'In historic districts, check rules before replacing'] }
+  };
+  function mslug(m) { return m.toLowerCase() + '-windows'; }
+  var mm = location.pathname.match(/\/p\/([a-z]+)-windows\.html/) || location.search.match(/[?&]mat=([a-z]+)/);
+  var MATP = mm && Object.keys(MAT).filter(function (x) { return x.toLowerCase() === mm[1]; })[0];
+  function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+  var FOOT = '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026); lifespans are typical ranges. Example photos are illustrations. &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
+  if (MATP) {
+    var M = MINFO[MATP], mv = MAT[MATP];
+    document.title = MATP + ' Window Frames: Cost, Pros and Cons | US Window Company';
+    var mrows = Object.keys(STYLE).map(function (k) { var lo = (STYLE[k][0] + mv[0]) / 2, hi = (STYLE[k][1] + mv[1]) / 2; return '<tr><td><a href="/p/' + k.toLowerCase() + '-windows.html">' + k + '</a></td><td>' + money(lo) + ' to ' + money(hi) + '</td></tr>'; }).join('');
+    var mothers = Object.keys(MAT).filter(function (x) { return x !== MATP; }).map(function (x) { return '<a href="/p/' + mslug(x) + '.html">' + x + '</a>'; }).join(' &middot; ');
+    root.innerHTML = TOP + '<div class="hero" style="min-height:300px;background-image:url(' + BASE + M.img + ')"><div class="in"><h1>' + MATP + ' window frames</h1><p>' + mv[2] + '</p><a class="btn light" href="/?mat=' + encodeURIComponent(MATP) + '#est">Estimate my cost</a><a class="btn green" href="/#quote">Get free quotes</a></div></div>' +
+      '<section class="blk"><h2>How ' + MATP.toLowerCase() + ' frames work</h2><p>' + M.how + '</p>' +
+      '<div class="facts"><div class="card"><div class="k">Typical cost</div><div class="v" style="font-size:1.2rem">' + money(mv[0]) + ' to ' + money(mv[1]) + '</div><div class="small">per window, installed</div></div><div class="card"><div class="k">Lifespan</div><div class="v" style="font-size:1.2rem">' + M.life + '</div></div><div class="card"><div class="k">Upkeep</div><p style="margin:6px 0 0">' + M.upkeep + '</p></div><div class="card"><div class="k">Best climate</div><p style="margin:6px 0 0">' + M.climate + '</p></div></div>' +
+      '<h2 style="margin-top:30px">Cost by window style</h2><p class="sub">Installed, per window, in ' + MATP.toLowerCase() + '. 2026 national ranges.</p><table class="ct"><tr><th>Style</th><th>Per window</th></tr>' + mrows + '</table>' +
+      '<div class="facts" style="margin-top:24px"><div class="card"><div class="k">Good</div>' + ul(M.pros) + '</div><div class="card" style="border-left-color:#8a5a2b"><div class="k">Watch out</div>' + ul(M.cons) + '</div></div>' +
+      '<h2 style="margin-top:30px">Buying tips</h2><div class="tips">' + ul(M.tips) + '</div>' +
+      '<p style="margin-top:24px"><a class="btn green" href="/?mat=' + encodeURIComponent(MATP) + '#est">Price ' + MATP.toLowerCase() + ' windows for my home</a></p>' +
+      '<p class="small">Other materials: ' + mothers + ' &middot; <a href="/p/frame-materials.html">Compare all</a></p></section>' + FOOT;
+    return;
+  }
+  if (/\/p\/frame-materials/.test(location.pathname) || /[?&]view=materials/.test(location.search)) {
+    document.title = 'Window Frame Materials Compared | US Window Company';
+    var crow = Object.keys(MAT).map(function (m) { return '<tr><td><a href="/p/' + mslug(m) + '.html">' + m + '</a></td><td>' + money(MAT[m][0]) + ' to ' + money(MAT[m][1]) + '</td><td>' + MINFO[m].life + '</td><td>' + MINFO[m].upkeep.split(':')[0] + '</td></tr>'; }).join('');
+    root.innerHTML = TOP + '<section class="blk"><h2>Window frame materials, compared</h2><p class="sub">The frame decides how long a window lasts, how much care it needs and a good part of the price. Prices are 2026 national ranges per window, installed.</p>' +
+      '<table class="ct" style="max-width:none"><tr><th>Material</th><th>Per window</th><th>Lifespan</th><th>Upkeep</th></tr>' + crow + '</table>' +
+      Object.keys(MAT).map(function (m) { var M = MINFO[m]; return '<div class="gd" style="margin-top:22px"><div><img src="' + BASE + M.img + '" alt="' + m + ' window frame example" loading="lazy"></div><div><h3>' + m + '</h3><div class="small" style="color:#2f4a3a;font-size:1rem">' + money(MAT[m][0]) + ' to ' + money(MAT[m][1]) + ' each &middot; lasts ' + M.life + '</div><p>' + M.how + '</p><div class="pc"><div><b style="font-weight:normal;color:#3e6450">Good</b>' + ul(M.pros) + '</div><div><b style="font-weight:normal;color:#8a5a2b">Watch out</b>' + ul(M.cons) + '</div></div><a class="btn light" style="margin-top:8px" href="/p/' + mslug(m) + '.html">Full ' + m.toLowerCase() + ' guide</a></div></div>'; }).join('') +
+      '</section>' + FOOT;
+    return;
+  }
   if (TYPE) {
     var k = TYPE, I = INFO[k], T = TIPS[k], st = STYLE[k];
     document.title = k + ' Windows: Cost, Pros and Cons | US Window Company';
@@ -186,8 +223,8 @@
     '<section class="blk" id="styles" style="background:#efe4cc"><h2>Window styles, plainly</h2><p class="sub">Tap a style to see how it works, with photos, pros and cons.</p><div class="styles">' +
     Object.keys(STYLE).map(function (k) { return '<a class="st" style="text-decoration:none;color:inherit" href="/p/' + k.toLowerCase() + '-windows.html">' + svgStyle(k) + '<b>' + k + '</b><span>' + STYLE[k][2] + '</span><em>' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each</em></a>'; }).join('') +
     '</div><a class="more" href="/p/window-styles.html">See every style explained, with photos, pros and cons &rarr;</a><h3 style="font-weight:normal;margin:30px 0 10px;color:#2f4a3a">Frame materials</h3><div class="mats">' +
-    Object.keys(MAT).map(function (k) { return '<div class="card"><div class="k">' + k + '</div><div class="v" style="font-size:1.2rem">' + money(MAT[k][0]) + ' to ' + money(MAT[k][1]) + '</div><div class="small">' + MAT[k][2] + '</div></div>'; }).join('') +
-    '</div></section>' +
+    Object.keys(MAT).map(function (k) { return '<a class="card" style="display:block;text-decoration:none;color:inherit" href="/p/' + k.toLowerCase() + '-windows.html"><div class="k">' + k + '</div><div class="v" style="font-size:1.2rem">' + money(MAT[k][0]) + ' to ' + money(MAT[k][1]) + '</div><div class="small">' + MAT[k][2] + '</div></a>'; }).join('') +
+    '</div><a class="more" href="/p/frame-materials.html">Compare all frame materials, with photos, lifespan and upkeep &rarr;</a></section>' +
     '<section class="blk wood" id="quote"><h2>Get free local quotes</h2><p class="sub">No pressure, no obligation. Tell us about your windows and local installers can follow up with written quotes.</p><div id="q-wrap"><form class="q" id="q-form">' +
     '<input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email" required>' +
     '<input name="phone" placeholder="Phone (optional)"><input name="zip" placeholder="ZIP code" inputmode="numeric" required>' +
@@ -268,5 +305,6 @@
     });
   });
   var ps = (location.search.match(/[?&]style=([^&]+)/) || [])[1]; if (ps && STYLE[decodeURIComponent(ps)]) $('w-s').value = decodeURIComponent(ps);
+  var pq = (location.search.match(/[?&]mat=([^&]+)/) || [])[1]; if (pq && MAT[decodeURIComponent(pq)]) $('w-m').value = decodeURIComponent(pq);
   calc();
 })();

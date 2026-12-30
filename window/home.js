@@ -93,6 +93,7 @@
     '#uswc .faq summary{cursor:pointer;font-size:1.08rem}',
     '#uswc footer.ft{background:#2b2219;color:#d9c8a6;padding:22px 5%;font-size:.85rem}',
     '#uswc footer.ft a{color:#e8cf95}',
+    '#uswc footer.ft .bb{margin-top:12px;line-height:0}#uswc footer.ft .bb a{display:inline-block;opacity:.85}#uswc footer.ft .bb a:hover{opacity:1}',
     '#uswc .gd{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start;background:#fffdf7;border:1px solid #e0d2b4;border-radius:4px;padding:18px;margin:0 0 22px;box-shadow:0 3px 8px rgba(60,40,15,.08)}',
     '#uswc .gd img{width:100%;border-radius:3px;display:block}',
     '#uswc .gd h3{margin:0 0 4px;font-weight:normal;font-size:1.5rem;color:var(--green)}',
@@ -181,7 +182,7 @@
   var mm = location.pathname.match(/\/p\/([a-z]+)-windows\.html/) || location.search.match(/[?&]mat=([a-z]+)/);
   var MATP = mm && Object.keys(MAT).filter(function (x) { return x.toLowerCase() === mm[1]; })[0];
   function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
-  var FOOT = '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026); lifespans are typical ranges. Example photos are illustrations. &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
+  var FOOT = '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026); lifespans are typical ranges. Example photos are illustrations. &copy; ' + new Date().getFullYear() + ' US Window Company<div class="bb"><a href="https://www.blogger.com" target="_blank" rel="noopener" title="Powered by Blogger" aria-label="Blogger"><svg viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="5" fill="#f57d00"/><path fill="#fff" d="M8 6h5a3 3 0 0 1 3 3v.6a1 1 0 0 0 1 1 1.4 1.4 0 0 1 1 1.4V15a3 3 0 0 1-3 3H8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm1.6 3.2a.8.8 0 0 0 0 1.6h2.8a.8.8 0 0 0 0-1.6zm0 4a.8.8 0 0 0 0 1.6h4.8a.8.8 0 0 0 0-1.6z"/></svg></a></div></footer>';
 
   var cmb = location.pathname.match(/\/p\/([a-z]+)-([a-z-]+)-windows\.html/) || location.search.match(/[?&]combo=([a-z]+)-([a-z-]+)/);
   var CF = cmb && Object.keys(MAT).filter(function (x) { return x.toLowerCase() === cmb[1]; })[0];
@@ -260,7 +261,7 @@
       skipHTML(k, k === 'Picture' || k === 'Bay' ? 'a ' + k.toLowerCase() + ' window' : k.toLowerCase() + ' windows') +
       '<p style="margin-top:24px"><a class="btn green" href="/?style=' + encodeURIComponent(k) + '#est">Price ' + k.toLowerCase() + ' windows for my home</a></p>' +
       '<p class="small">Other styles: ' + others + ' &middot; <a href="/p/window-styles.html">Compare all</a></p></section>' +
-      '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026). Example photos are illustrations. &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
+      '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026). Example photos are illustrations. &copy; ' + new Date().getFullYear() + ' US Window Company<div class="bb"><a href="https://www.blogger.com" target="_blank" rel="noopener" title="Powered by Blogger" aria-label="Blogger"><svg viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="5" fill="#f57d00"/><path fill="#fff" d="M8 6h5a3 3 0 0 1 3 3v.6a1 1 0 0 0 1 1 1.4 1.4 0 0 1 1 1.4V15a3 3 0 0 1-3 3H8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm1.6 3.2a.8.8 0 0 0 0 1.6h2.8a.8.8 0 0 0 0-1.6zm0 4a.8.8 0 0 0 0 1.6h4.8a.8.8 0 0 0 0-1.6z"/></svg></a></div></footer>';
     return;
   }
   if (/\/p\/window-styles/.test(location.pathname) || /[?&]view=styles/.test(location.search)) {
@@ -274,7 +275,7 @@
           '<p class="small" style="margin-top:10px"><b>Best for:</b> ' + I.best + '</p><a class="btn light" style="margin-top:6px" href="/p/' + k.toLowerCase() + '-windows.html">Full ' + k.toLowerCase() + ' guide</a><a class="btn green" style="margin-top:6px" href="/?style=' + encodeURIComponent(k) + '#est">Price ' + k.toLowerCase() + ' windows</a></div></div>';
       }).join('') +
       '<p class="small">Example photos are illustrations. Ready to compare real offers? <a href="/#quote">Get free local quotes</a>.</p></section>' +
-      '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026). &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
+      '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026). &copy; ' + new Date().getFullYear() + ' US Window Company<div class="bb"><a href="https://www.blogger.com" target="_blank" rel="noopener" title="Powered by Blogger" aria-label="Blogger"><svg viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="5" fill="#f57d00"/><path fill="#fff" d="M8 6h5a3 3 0 0 1 3 3v.6a1 1 0 0 0 1 1 1.4 1.4 0 0 1 1 1.4V15a3 3 0 0 1-3 3H8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm1.6 3.2a.8.8 0 0 0 0 1.6h2.8a.8.8 0 0 0 0-1.6zm0 4a.8.8 0 0 0 0 1.6h4.8a.8.8 0 0 0 0-1.6z"/></svg></a></div></footer>';
     return;
   }
 
@@ -311,7 +312,7 @@
     '<details><summary>Insert or full-frame replacement?</summary><p>An insert fits a new window inside the existing frame and costs less. Full-frame removes everything to the studs; it is the right call when the frame is damaged or you want a different size.</p></details>' +
     '<details><summary>When is the best time to buy?</summary><p>Installers are busiest in spring and summer. Fall and winter often bring shorter waits and better labor prices.</p></details>' +
     '<details><summary>How many quotes should I get?</summary><p>Two to three written quotes that list the brand, series, U-factor, installation type and warranty, so you compare the same thing.</p></details></section>' +
-    '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026); local energy prices from the U.S. Energy Information Administration; climate from Open-Meteo; home ages from the U.S. Census Bureau ACS 5-year survey; efficiency criteria from ENERGY STAR. Estimates are approximate. &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
+    '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026); local energy prices from the U.S. Energy Information Administration; climate from Open-Meteo; home ages from the U.S. Census Bureau ACS 5-year survey; efficiency criteria from ENERGY STAR. Estimates are approximate. &copy; ' + new Date().getFullYear() + ' US Window Company<div class="bb"><a href="https://www.blogger.com" target="_blank" rel="noopener" title="Powered by Blogger" aria-label="Blogger"><svg viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="5" fill="#f57d00"/><path fill="#fff" d="M8 6h5a3 3 0 0 1 3 3v.6a1 1 0 0 0 1 1 1.4 1.4 0 0 1 1 1.4V15a3 3 0 0 1-3 3H8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm1.6 3.2a.8.8 0 0 0 0 1.6h2.8a.8.8 0 0 0 0-1.6zm0 4a.8.8 0 0 0 0 1.6h4.8a.8.8 0 0 0 0-1.6z"/></svg></a></div></footer>';
 
   var $ = function (id) { return document.getElementById(id); };
   var local = null; // {city,state,lat,lon,hdd,cdd,elec,gas,year}

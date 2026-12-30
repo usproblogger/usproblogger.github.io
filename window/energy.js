@@ -96,10 +96,10 @@
     var eff = oper.slice().sort(function (a, b) { return a.cost - b.cost; })[0];
     var val = oper.slice().sort(function (a, b) { return a.yearly - b.yearly; })[0];
     var low = oper.filter(function (e) { return e.star; }).sort(function (a, b) { return a.mid - b.mid; })[0] || oper.slice().sort(function (a, b) { return a.mid - b.mid; })[0];
-    return [['Most efficient', eff], ['Best value over its life', val], ['Lowest upfront that meets ENERGY STAR', low]];
+    return [['Most efficient', eff], ['Best value over its life', val], ['Lowest price, ENERGY STAR', low]];
   }
   function bestHTML(L, heat, sqft) {
-    return '<div class="facts">' + best(L, heat, sqft || 15).map(function (b) { var e = b[1]; return '<div class="card"><div class="k">' + b[0] + '</div><div class="v" style="font-size:1.15rem">' + e.frame + ' ' + e.style.toLowerCase() + '</div><div class="small">U ' + e.u.toFixed(2) + ', about ' + money(e.cost) + ' a year in energy per 15 sq ft window, ' + money(e.lo) + ' to ' + money(e.hi) + ' installed, lasts about ' + e.life + ' years.</div></div>'; }).join('') + '</div>';
+    return '<div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">' + best(L, heat, sqft || 15).map(function (b) { var e = b[1]; return '<div class="card"><div class="k">' + b[0] + '</div><div class="v" style="font-size:1.15rem">' + e.frame + ' ' + e.style.toLowerCase() + '</div><div class="small">U ' + e.u.toFixed(2) + ', about ' + money(e.cost) + ' a year in energy per 15 sq ft window, ' + money(e.lo) + ' to ' + money(e.hi) + ' installed, lasts about ' + e.life + ' years.</div></div>'; }).join('') + '</div>';
   }
 
   // Energy Planner page
@@ -148,7 +148,7 @@
     }).join('');
     var avg = tot.n ? tot.sq / tot.n : 15;
     out.innerHTML = '<h3 class="pl-h">Results</h3><div class="pl-scroll"><table class="ct" style="max-width:none"><tr><th>Window</th><th>New window</th><th>U-factor</th><th>Energy through new a year</th><th>Energy cost a year, now &rarr; new</th><th>Saves a year</th><th>Installed cost</th><th>Payback from energy</th></tr>' + body +
-      '<tr style="font-weight:bold"><td>Total</td><td>' + tot.n + ' windows</td><td></td><td></td><td>' + money(tot.now) + ' &rarr; ' + money(tot.nw) + '</td><td>' + money(tot.now - tot.nw) + '</td><td>' + money(tot.lo) + ' to ' + money(tot.hi) + '</td><td></td></tr></table></div>' +
+      '<tr style="font-weight:bold"><td>Total</td><td>' + tot.n + ' windows</td><td></td><td></td><td>' + money(tot.now) + ' &rarr; ' + money(tot.nw) + '</td><td>' + money(tot.now - tot.nw) + '</td><td>' + money(tot.lo) + ' to ' + money(tot.hi) + '</td><td>' + (tot.now - tot.nw > 0 ? (((tot.lo + tot.hi) / 2) / (tot.now - tot.nw) > 60 ? '60+ yrs' : Math.round(((tot.lo + tot.hi) / 2) / (tot.now - tot.nw)) + ' yrs') : '-') + '</td></tr></table></div>' +
       '<p class="small">&#10003; meets ENERGY STAR for your zone. Payback counts energy only; comfort, less noise, resale value and fewer drafts are extra.</p>' +
       '<h3 class="pl-h">Best fit for ' + placeLine(L) + '</h3>' + bestHTML(L, heat, avg) +
       explore(L, heat, oldK, avg) +

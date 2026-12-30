@@ -113,7 +113,7 @@
       '<div id="p-place" class="small" style="margin:8px 0 18px"></div>' +
       '<h3 class="pl-h">Your windows</h3><p class="phook">&#128247; No tape measure handy? Tap <b>Measure from photo</b> on any window for an instant size estimate. <span class="small">Supports JPG or PNG photos.</span></p><div id="p-rows"></div><button class="btn light" id="p-add" type="button">+ Add a window</button>' +
       '<div id="p-out"></div></section>' +
-      '<div id="p-modal" class="pm" hidden><div class="pm-in"><h3>Measure from a photo</h3><p class="small" id="p-step">Choose a straight-on photo of the window. Hold a sheet of letter paper, or use a standard door, in the same plane.</p><input type="file" id="p-file" accept="image/*" capture="environment"><div class="small" style="margin:4px 0 8px">Supports JPG or PNG photos.</div><div class="pm-ref">Reference in the photo <select id="p-ref"><option value="11">Letter paper, long side (11 in)</option><option value="8.5">Letter paper, short side (8.5 in)</option><option value="80">Standard door height (80 in)</option><option value="36">Standard door width (36 in)</option><option value="3.37">Credit card, long side (3.37 in)</option></select></div><canvas id="p-cv"></canvas><div><button class="btn light" id="p-undo" type="button">Undo tap</button><button class="btn green" id="p-use" type="button" disabled>Use size</button><button class="btn light" id="p-close" type="button">Cancel</button></div></div></div>';
+      '<div id="p-modal" class="pm" hidden><div class="pm-in"><h3>Measure from a photo</h3><p class="small" id="p-step">Choose a straight-on photo of the window. Hold a sheet of letter paper, or use a standard door, in the same plane.</p><input type="file" id="p-file" accept="image/*" capture="environment"><div class="small" style="margin:4px 0 8px">Supports JPG or PNG photos.</div><div class="pm-ref">Reference in the photo <select id="p-ref"><option value="11">Letter paper, long side (11 in)</option><option value="8.5">Letter paper, short side (8.5 in)</option><option value="80">Standard door height (80 in)</option><option value="36">Standard door width (36 in)</option><option value="3.37">Credit card, long side (3.37 in)</option><option value="w">No reference: I know the width</option></select> <span id="p-kwb" hidden>width <input id="p-kw" type="number" min="6" max="240" placeholder="36" style="width:70px"> in</span></div><canvas id="p-cv"></canvas><div class="pm-st" id="p-st"></div><div class="pm-bt"><button class="btn light" id="p-undo" type="button">Undo tap</button><button class="btn green" id="p-use" type="button">Use size</button><button class="btn light" id="p-close" type="button">Cancel</button></div></div></div>';
     var L = getLocal();
     if (L) { document.getElementById('p-zip').value = L.zip; }
     addRow({ room: 'Living room', style: 'Double-hung', frame: 'Vinyl', w: 36, h: 60, n: 2 });
@@ -185,11 +185,12 @@
     document.getElementById('p-file').onchange = function () {
       var f = this.files[0]; if (!f) return; var im = new Image(); im.onload = function () { pv.img = im; pv.pts = []; draw(); step(); }; im.src = URL.createObjectURL(f);
     };
-    cv.onclick = function (ev) { if (!pv.img || pv.pts.length >= 6) return; var r = cv.getBoundingClientRect(); pv.pts.push([(ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height]); draw(); step(); };
+    cv.onclick = function (ev) { if (!pv.img || pv.pts.length >= need()) return; var r = cv.getBoundingClientRect(); pv.pts.push([(ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height]); draw(); step(); };
     document.getElementById('p-undo').onclick = function () { pv.pts.pop(); draw(); step(); };
     document.getElementById('p-close').onclick = function () { m.hidden = true; };
-    document.getElementById('p-use').onclick = function () { var s = size(); if (!s || !pv.box) return; pv.box.querySelector('.r-w').value = s[0]; pv.box.querySelector('.r-h').value = s[1]; read(pv.box); run(); m.hidden = true; };
-    document.getElementById('p-ref').onchange = step;
+    document.getElementById('p-use').onclick = function () { var s = size(); if (!s || !pv.box) { var st = document.getElementById('p-st'); st.classList.remove('flash'); void st.offsetWidth; st.classList.add('flash'); return; } pv.box.querySelector('.r-w').value = s[0]; pv.box.querySelector('.r-h').value = s[1]; read(pv.box); run(); m.hidden = true; };
+    document.getElementById('p-ref').onchange = function () { document.getElementById('p-kwb').hidden = this.value !== 'w'; if (pv.pts.length > need()) pv.pts.length = need(); draw(); step(); };
+    document.getElementById('p-kw').oninput = step;
   }
   function openPhoto(box) { pv.box = box; pv.pts = []; pv.img = null; var cv = document.getElementById('p-cv'); cv.width = 10; cv.height = 10; document.getElementById('p-file').value = ''; document.getElementById('p-modal').hidden = false; step(); }
   function draw() {
@@ -200,16 +201,21 @@
     if (pv.pts.length === 6) { c.strokeStyle = '#b8913a'; c.beginPath(); c.moveTo(pv.pts[4][0], pv.pts[4][1]); c.lineTo(pv.pts[5][0], pv.pts[5][1]); c.stroke(); }
   }
   function d(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  function known() { return document.getElementById('p-ref').value === 'w'; }
+  function need() { return known() ? 4 : 6; }
   function size() {
-    var p = pv.pts; if (p.length < 6) return null; var ppi = d(p[4], p[5]) / +document.getElementById('p-ref').value; if (!ppi) return null;
+    var p = pv.pts; if (p.length < need()) return null; var ppi;
+    if (known()) { var kw = +document.getElementById('p-kw').value; if (!kw) return null; ppi = (d(p[0], p[1]) + d(p[3], p[2])) / 2 / kw; } else ppi = d(p[4], p[5]) / +document.getElementById('p-ref').value;
+    if (!ppi) return null;
     var w = (d(p[0], p[1]) + d(p[3], p[2])) / 2 / ppi, h = (d(p[0], p[3]) + d(p[1], p[2])) / 2 / ppi; return [Math.round(w), Math.round(h)];
   }
   function step() {
-    var t = document.getElementById('p-step'), n = pv.pts.length, msgs = ['Tap the TOP-LEFT corner of the window frame.', 'Tap the TOP-RIGHT corner.', 'Tap the BOTTOM-RIGHT corner.', 'Tap the BOTTOM-LEFT corner.', 'Now tap one END of your reference (paper, door or card).', 'Tap the OTHER END of the reference.'];
-    if (!pv.img) t.textContent = 'Choose a straight-on photo of the window. Hold a sheet of letter paper flat against the glass, or include a standard door in the same wall.';
-    else if (n < 6) t.textContent = msgs[n];
-    else { var s = size(); t.textContent = 'About ' + s[0] + ' in wide by ' + s[1] + ' in tall. Approximate: a straight-on photo works best; confirm with a tape measure before ordering.'; }
-    document.getElementById('p-use').disabled = n < 6;
+    var t = document.getElementById('p-step'), st = document.getElementById('p-st'), n = pv.pts.length, msg, ok = false, msgs = ['Tap the TOP-LEFT corner of the window frame.', 'Tap the TOP-RIGHT corner.', 'Tap the BOTTOM-RIGHT corner.', 'Tap the BOTTOM-LEFT corner.', 'Corners done. Now tap one END of your reference (paper, door or card). No reference in the photo? Pick \u201cNo reference: I know the width\u201d above.', 'Tap the OTHER END of the reference.'];
+    if (!pv.img) msg = 'Choose a straight-on photo of the window. Hold a sheet of letter paper flat against the glass, or include a standard door in the same wall.';
+    else if (n < need()) msg = (known() && n === 4) ? '' : msgs[n];
+    if (pv.img && n >= need()) { if (known() && !(+document.getElementById('p-kw').value)) msg = 'Type the window width in inches next to \u201cwidth\u201d above, then press Use size.'; else { var s = size(); if (s) { msg = 'About ' + s[0] + ' in wide by ' + s[1] + ' in tall. Press Use size to fill it in. Approximate: confirm with a tape measure before ordering.'; ok = true; } } }
+    t.textContent = msg; st.textContent = msg; st.classList.toggle('ok', ok);
+    document.getElementById('p-use').classList.toggle('dis', !ok);
   }
 
 

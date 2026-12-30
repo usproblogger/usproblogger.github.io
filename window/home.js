@@ -1,0 +1,210 @@
+/* US Window Company home (uswindowcompany.com) - craftsman design B. Kushkin Dev, 2026-12-29 */
+(function () {
+  var root = document.getElementById('uswc');
+  if (!root) { root = document.createElement('div'); root.id = 'uswc'; (document.currentScript && document.currentScript.parentNode || document.body).appendChild(root); }
+  var BASE = (document.currentScript && document.currentScript.src || '').replace(/home\.js.*$/, '');
+  var KEYS = window.USWC_KEYS || { eia: 'jQLnkGmd6trmKB6ngzwj8BzFrJBzgHKdHcNqjQwb', census: 'd9e4a513b7d960d387468c3a10ec0143f84d4914' }; // free public API keys (usproblogger@gmail.com)
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfV6OJANJsCXFBZ3-8eFaU40zxhIAL-ChzNQHGd6qwTwiaS5w/formResponse';
+  var F = { name: 2111345088, email: 268408205, phone: 1468772717, zip: 1157821391, count: 349181428, style: 1575277240, material: 268528613, estimate: 1279095000, timeline: 168937334, notes: 1353573248 };
+
+  // Installed cost per window, Fixr 2026 (fixr.com/costs/window-replacement, updated Jan 21, 2026)
+  var STYLE = {
+    'Double-hung': [300, 1000, 'Both sashes slide and tilt in for cleaning. The classic American window.'],
+    'Casement': [400, 1200, 'Hinged at the side, cranks open like a door. Seals tight, catches breezes.'],
+    'Awning': [300, 800, 'Hinged at the top, opens outward. Lets air in even when it rains.'],
+    'Sliding': [700, 1500, 'Sashes glide sideways. Good for wide openings and easy reach.'],
+    'Picture': [300, 1600, 'Fixed glass, no moving parts. Most light, best seal, no airflow.'],
+    'Bay': [900, 4500, 'Three windows angled out from the wall. Adds a nook and a view.']
+  };
+  var MAT = {
+    'Vinyl': [350, 800, 'Low cost, low upkeep, the most popular choice.'],
+    'Aluminum': [200, 800, 'Slim and strong, but conducts heat; best in mild climates.'],
+    'Fiberglass': [400, 1500, 'Very stable and efficient; paintable; lasts decades.'],
+    'Composite': [300, 2500, 'Wood look without the rot; wide price range by brand.'],
+    'Wood': [600, 2000, 'Warm, traditional, repairable; needs paint or stain over time.']
+  };
+  // ENERGY STAR Version 7.0 window criteria (max U-factor)
+  var ZONES = [
+    { name: 'Northern', u: 0.22, minHdd: 5400 },
+    { name: 'North-Central', u: 0.25, minHdd: 3600 },
+    { name: 'South-Central', u: 0.28, minHdd: 2000 },
+    { name: 'Southern', u: 0.32, minHdd: -1 }
+  ];
+
+  var css = [
+    '#uswc{--oak:#8a5a2b;--oak2:#b07a45;--cream:#f7f0e1;--paper:#fffaf0;--green:#2f4a3a;--green2:#3e6450;--brass:#b8913a;--ink:#2b2219;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--cream);line-height:1.5;margin:0 auto;max-width:1180px}',
+    '#uswc *{box-sizing:border-box}',
+    '#uswc a{color:var(--green2)}',
+    '#uswc .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;background:linear-gradient(#6e4520,#8a5a2b);border-bottom:4px solid var(--brass);color:var(--cream)}',
+    '#uswc .brand{display:flex;align-items:center;gap:10px;font-size:1.5rem;color:#f3e6c8;text-decoration:none;letter-spacing:.3px}',
+    '#uswc .brand svg{flex:none}',
+    '#uswc nav a{color:#f3e6c8;text-decoration:none;margin-left:18px;font-size:1rem}',
+    '#uswc nav a:hover{color:#fff;text-decoration:underline}',
+    '#uswc .hero{position:relative;min-height:420px;background:#3b2a1a center/cover no-repeat;display:flex;align-items:center}',
+    '#uswc .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,18,10,.72),rgba(25,18,10,.25) 60%,rgba(25,18,10,0))}',
+    '#uswc .hero .in{position:relative;padding:40px 6%;max-width:640px;color:#fff}',
+    '#uswc .hero h1{font-size:2.6rem;line-height:1.15;margin:0 0 12px;font-weight:normal;text-shadow:0 2px 8px rgba(0,0,0,.5)}',
+    '#uswc .hero p{font-size:1.15rem;margin:0 0 22px;text-shadow:0 1px 4px rgba(0,0,0,.6)}',
+    '#uswc .btn{display:inline-block;padding:11px 20px;border-radius:4px;font:inherit;font-size:1rem;cursor:pointer;text-decoration:none;border:2px solid var(--brass);margin:0 10px 10px 0}',
+    '#uswc .btn.light{background:#fdf6e6;color:var(--ink)}',
+    '#uswc .btn.green{background:var(--green);color:#fff;border-color:#c9a85a}',
+    '#uswc .btn:hover{filter:brightness(1.08)}',
+    '#uswc section.blk{padding:40px 5%}',
+    '#uswc h2{font-weight:normal;font-size:1.9rem;margin:0 0 6px;color:var(--green)}',
+    '#uswc .sub{margin:0 0 22px;color:#5a4a38}',
+    '#uswc .bench{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:28px;align-items:start}',
+    '#uswc .sheet{background:var(--paper) repeating-linear-gradient(transparent 0 31px,#e8dcc4 31px 32px);border:1px solid #d8c7a3;box-shadow:0 10px 24px rgba(60,40,15,.25);padding:22px 22px 18px;transform:rotate(-.6deg);border-radius:2px;position:relative}',
+    '#uswc .sheet:before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:22px;margin-left:-45px;background:linear-gradient(#c9a85a,#9d7a2c);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.3)}',
+    '#uswc .sheet h3{margin:4px 0 14px;font-weight:normal;font-size:1.35rem;text-align:center}',
+    '#uswc label.f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-style:italic}',
+    '#uswc label.f select,#uswc label.f input{font:inherit;font-style:normal;width:58%;padding:5px 8px;border:0;border-bottom:2px solid var(--oak2);background:transparent;color:var(--ink)}',
+    '#uswc .total{margin-top:14px;padding:12px;border:2px dashed var(--oak2);text-align:center;background:#fff6e2}',
+    '#uswc .total b{display:block;font-size:1.9rem;color:var(--green);font-weight:normal}',
+    '#uswc .small{font-size:.82rem;color:#6a5a46}',
+    '#uswc .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}',
+    '#uswc .card{background:#fffdf7;border:1px solid #e0d2b4;border-left:5px solid var(--green2);padding:16px 16px 14px;border-radius:3px;box-shadow:0 3px 8px rgba(60,40,15,.08)}',
+    '#uswc .card .k{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--oak)}',
+    '#uswc .card .v{font-size:1.6rem;color:var(--green);margin:2px 0}',
+    '#uswc .styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}',
+    '#uswc .st{background:#fffdf7;border:1px solid #d9c9a6;border-radius:4px;padding:14px 12px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s}',
+    '#uswc .st:hover,#uswc .st.on{transform:translateY(-3px);box-shadow:0 8px 16px rgba(60,40,15,.18);border-color:var(--brass)}',
+    '#uswc .st svg{width:84px;height:84px}',
+    '#uswc .st b{display:block;font-weight:normal;font-size:1.1rem;margin-top:6px}',
+    '#uswc .st span{display:block;font-size:.82rem;color:#6a5a46;margin-top:4px}',
+    '#uswc .st em{display:block;font-style:normal;color:var(--green2);margin-top:6px;font-size:.9rem}',
+    '#uswc .wood{background:linear-gradient(90deg,#7a4e25,#9b6a3a 20%,#85572b 45%,#a5733f 70%,#7e5129);color:#f8ecd2}',
+    '#uswc .wood h2{color:#fff3d6}',
+    '#uswc .wood .sub{color:#f1dfba}',
+    '#uswc form.q{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px}',
+    '#uswc form.q input,#uswc form.q select,#uswc form.q textarea{font:inherit;padding:10px;border:1px solid #c9a85a;border-radius:3px;background:#fffaf0;color:var(--ink);width:100%}',
+    '#uswc form.q textarea{grid-column:1/-1;min-height:80px}',
+    '#uswc form.q .full{grid-column:1/-1}',
+    '#uswc .ok{background:#e9f2ea;color:#1f3b2a;border:1px solid #9cc0a5;padding:14px;border-radius:4px;max-width:760px}',
+    '#uswc .faq details{background:#fffdf7;border:1px solid #e0d2b4;border-radius:3px;margin:0 0 10px;padding:12px 16px}',
+    '#uswc .faq summary{cursor:pointer;font-size:1.08rem}',
+    '#uswc footer.ft{background:#2b2219;color:#d9c8a6;padding:22px 5%;font-size:.85rem}',
+    '#uswc footer.ft a{color:#e8cf95}',
+    '@media(max-width:760px){#uswc .top{flex-direction:column}#uswc nav a{margin:0 8px}#uswc .hero h1{font-size:1.9rem}#uswc .bench{grid-template-columns:1fr}#uswc form.q{grid-template-columns:1fr}#uswc .sheet{transform:none}}'
+  ].join('\n');
+  var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
+
+  function svgStyle(n) {
+    var f = 'fill="#fdf6e6" stroke="#6e4520" stroke-width="4"', g = 'fill="#dcebf2" stroke="#6e4520" stroke-width="2"';
+    var o = '<svg viewBox="0 0 100 100" aria-hidden="true">';
+    if (n === 'Double-hung') o += '<rect x="22" y="8" width="56" height="84" ' + f + '/><rect x="28" y="14" width="44" height="34" ' + g + '/><rect x="28" y="52" width="44" height="34" ' + g + '/><line x1="50" y1="14" x2="50" y2="48" stroke="#6e4520" stroke-width="2"/>';
+    else if (n === 'Casement') o += '<rect x="22" y="8" width="56" height="84" ' + f + '/><rect x="28" y="14" width="44" height="72" ' + g + '/><path d="M28 14 L64 50 L28 86" fill="none" stroke="#b8913a" stroke-width="2" stroke-dasharray="4 3"/>';
+    else if (n === 'Awning') o += '<rect x="14" y="24" width="72" height="52" ' + f + '/><rect x="20" y="30" width="60" height="40" ' + g + '/><path d="M20 30 L50 62 L80 30" fill="none" stroke="#b8913a" stroke-width="2" stroke-dasharray="4 3"/>';
+    else if (n === 'Sliding') o += '<rect x="8" y="24" width="84" height="52" ' + f + '/><rect x="14" y="30" width="36" height="40" ' + g + '/><rect x="50" y="30" width="36" height="40" ' + g + '/><path d="M58 50 h20 m-6 -5 l6 5 l-6 5" fill="none" stroke="#b8913a" stroke-width="2"/>';
+    else if (n === 'Picture') o += '<rect x="10" y="16" width="80" height="68" ' + f + '/><rect x="16" y="22" width="68" height="56" ' + g + '/><path d="M20 70 l18 -18 l12 10 l16 -20 l14 28z" fill="#b9d3c0"/>';
+    else o += '<path d="M10 30 L30 18 L70 18 L90 30 L90 82 L10 82z" ' + f + '/><rect x="16" y="34" width="14" height="42" ' + g + '/><rect x="34" y="26" width="32" height="50" ' + g + '/><rect x="70" y="34" width="14" height="42" ' + g + '/>';
+    return o + '</svg>';
+  }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function opts(obj, sel) { return Object.keys(obj).map(function (k) { return '<option' + (k === sel ? ' selected' : '') + '>' + k + '</option>'; }).join(''); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var logo = '<svg width="34" height="34" viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="2" fill="#f3e6c8" stroke="#b8913a" stroke-width="3"/><rect x="8" y="8" width="24" height="24" fill="#6e4520"/><line x1="20" y1="8" x2="20" y2="32" stroke="#f3e6c8" stroke-width="3"/><line x1="8" y1="20" x2="32" y2="20" stroke="#f3e6c8" stroke-width="3"/></svg>';
+
+  root.innerHTML =
+    '<div class="top"><a class="brand" href="/">' + logo + 'US Window Company</a><nav><a href="#est">Cost Estimator</a><a href="#styles">Window Styles</a><a href="#quote">Free Quote</a><a href="#faq">Guides</a></nav></div>' +
+    '<div class="hero" style="background-image:url(' + BASE + 'hero.jpg)"><div class="in"><h1>Windows built to last, explained simply</h1><p>Know what new windows should cost in your town, which style fits your home, and what they will save you, before anyone knocks on your door.</p><a class="btn light" href="#est">Estimate my cost</a><a class="btn green" href="#quote">Get free quotes</a></div></div>' +
+    '<section class="blk" id="est"><h2>What will new windows cost?</h2><p class="sub">Installed prices per window from 2026 national cost data. Enter your ZIP and we look up your climate, energy prices and the age of homes near you.</p>' +
+    '<div class="bench"><div class="sheet"><h3>Window Worksheet</h3>' +
+    '<label class="f">windows <input id="w-n" type="number" min="1" max="60" value="8"></label>' +
+    '<label class="f">style <select id="w-s">' + opts(STYLE, 'Double-hung') + '</select></label>' +
+    '<label class="f">material <select id="w-m">' + opts(MAT, 'Vinyl') + '</select></label>' +
+    '<label class="f">old windows <select id="w-o"><option value="0.9">single-pane or metal</option><option value="0.5" selected>old double-pane</option><option value="0.35">newer double-pane</option></select></label>' +
+    '<label class="f">ZIP <input id="w-z" inputmode="numeric" maxlength="5" placeholder="e.g. 60601"></label>' +
+    '<div class="total">estimated cost<b id="w-t">$0</b><span class="small" id="w-pw"></span></div>' +
+    '<p class="small" style="margin:10px 0 0">Ranges blend the style and the frame material. Custom sizes, upper floors and rotted frames cost more. Always get 2 to 3 written quotes.</p></div>' +
+    '<div><div class="facts" id="w-facts"><div class="card"><div class="k">Your area</div><div class="v">Enter a ZIP</div><div class="small">We will show local facts here.</div></div></div>' +
+    '<p class="small" id="w-src" style="margin-top:14px"></p></div></div></section>' +
+    '<section class="blk" id="styles" style="background:#efe4cc"><h2>Window styles, plainly</h2><p class="sub">Tap a style to price it in the worksheet.</p><div class="styles">' +
+    Object.keys(STYLE).map(function (k) { return '<div class="st" data-s="' + k + '">' + svgStyle(k) + '<b>' + k + '</b><span>' + STYLE[k][2] + '</span><em>' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each</em></div>'; }).join('') +
+    '</div><h3 style="font-weight:normal;margin:30px 0 10px;color:#2f4a3a">Frame materials</h3><div class="facts">' +
+    Object.keys(MAT).map(function (k) { return '<div class="card"><div class="k">' + k + '</div><div class="v" style="font-size:1.2rem">' + money(MAT[k][0]) + ' to ' + money(MAT[k][1]) + '</div><div class="small">' + MAT[k][2] + '</div></div>'; }).join('') +
+    '</div></section>' +
+    '<section class="blk wood" id="quote"><h2>Get free local quotes</h2><p class="sub">No pressure, no obligation. Tell us about your windows and local installers can follow up with written quotes.</p><div id="q-wrap"><form class="q" id="q-form">' +
+    '<input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email" required>' +
+    '<input name="phone" placeholder="Phone (optional)"><input name="zip" placeholder="ZIP code" inputmode="numeric" required>' +
+    '<select name="timeline"><option value="">When are you planning?</option><option>As soon as possible</option><option>1 to 3 months</option><option>3 to 6 months</option><option>Just researching</option></select>' +
+    '<input name="count" placeholder="Number of windows">' +
+    '<textarea name="notes" placeholder="Anything else? Drafts, foggy glass, a bay you love..."></textarea>' +
+    '<label class="full small" style="color:#f1dfba"><input type="checkbox" required style="width:auto;margin-right:6px">I agree that window installers may contact me about my request.</label>' +
+    '<div class="full"><button class="btn light" type="submit">Request my free quotes</button></div></form></div></section>' +
+    '<section class="blk faq" id="faq"><h2>Straight answers</h2>' +
+    '<details><summary>Repair or replace?</summary><p>Replace when frames are soft or rotted, glass fogs between panes (a failed seal), or sashes stick and leak air. A single cracked pane or worn weatherstripping is usually a repair.</p></details>' +
+    '<details><summary>What does ENERGY STAR mean for windows?</summary><p>ENERGY STAR Version 7.0 sets a maximum U-factor (heat loss) by climate zone: 0.22 Northern, 0.25 North-Central, 0.28 South-Central, 0.32 Southern. Lower is better. Look for the NFRC label on the window.</p></details>' +
+    '<details><summary>Insert or full-frame replacement?</summary><p>An insert fits a new window inside the existing frame and costs less. Full-frame removes everything to the studs; it is the right call when the frame is damaged or you want a different size.</p></details>' +
+    '<details><summary>When is the best time to buy?</summary><p>Installers are busiest in spring and summer. Fall and winter often bring shorter waits and better labor prices.</p></details>' +
+    '<details><summary>How many quotes should I get?</summary><p>Two to three written quotes that list the brand, series, U-factor, installation type and warranty, so you compare the same thing.</p></details></section>' +
+    '<footer class="ft">US Window Company is an independent homeowner guide. Prices are national ranges from Fixr (2026); local energy prices from the U.S. Energy Information Administration; climate from Open-Meteo; home ages from the U.S. Census Bureau ACS 5-year survey; efficiency criteria from ENERGY STAR. Estimates are approximate. &copy; ' + new Date().getFullYear() + ' US Window Company</footer>';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var local = null; // {city,state,lat,lon,hdd,cdd,elec,gas,year}
+
+  function calc() {
+    var n = Math.max(1, Math.min(60, +$('w-n').value || 1));
+    var st = STYLE[$('w-s').value], m = MAT[$('w-m').value];
+    var lo = (st[0] + m[0]) / 2, hi = (st[1] + m[1]) / 2;
+    $('w-t').textContent = money(lo * n) + ' to ' + money(hi * n);
+    $('w-pw').textContent = money(lo) + ' to ' + money(hi) + ' per window, installed';
+    if (local) renderFacts(n);
+    return money(lo * n) + ' - ' + money(hi * n);
+  }
+  function zoneOf(hdd) { for (var i = 0; i < ZONES.length; i++) if (hdd >= ZONES[i].minHdd) return ZONES[i]; return ZONES[3]; }
+  function renderFacts(n) {
+    var L = local, h = [];
+    h.push('<div class="card"><div class="k">Your area</div><div class="v">' + esc(L.city) + ', ' + esc(L.state) + '</div><div class="small">ZIP ' + esc(L.zip) + '</div></div>');
+    if (L.year) {
+      var age = new Date().getFullYear() - L.year;
+      h.push('<div class="card"><div class="k">Typical home here</div><div class="v">Built ' + L.year + '</div><div class="small">Median year built, about ' + age + ' years ago.' + (L.year < 1990 ? ' Many still have original or first-replacement windows.' : '') + '</div></div>');
+    }
+    if (L.hdd != null) {
+      var z = zoneOf(L.hdd);
+      h.push('<div class="card"><div class="k">Climate</div><div class="v">' + z.name + '</div><div class="small">' + L.hdd.toLocaleString() + ' heating and ' + L.cdd.toLocaleString() + ' cooling degree days last year. ENERGY STAR windows here: U-factor ' + z.u + ' or lower.</div></div>');
+      var uOld = +$('w-o').value, dU = Math.max(0, uOld - z.u), area = 15 * n, sav = 0, parts = [];
+      if (L.gas) { var heat = dU * area * L.hdd * 24 / (0.9 * 100000) * (L.gas / 10.37); sav += heat; }
+      if (L.elec) { var cool = dU * area * L.cdd * 24 / (3412 * 3) * (L.elec / 100); sav += cool; }
+      if (L.gas) parts.push('gas $' + (L.gas / 10.37).toFixed(2) + '/therm');
+      if (L.elec) parts.push('power ' + L.elec + '¢/kWh');
+      if (sav > 0) h.push('<div class="card"><div class="k">Possible yearly savings</div><div class="v">about ' + money(sav) + '</div><div class="small">Heat flow through ' + n + ' windows of about 15 sq ft each, old vs. ENERGY STAR glass, at ' + esc(L.state) + ' prices (' + parts.join(', ') + '). Rough estimate; drafts and sun add more.</div></div>');
+    }
+    $('w-facts').innerHTML = h.join('');
+  }
+  function j(u) { return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
+  function lookup(zip) {
+    if (!/^\d{5}$/.test(zip)) return;
+    $('w-facts').innerHTML = '<div class="card"><div class="k">Looking up</div><div class="v">ZIP ' + zip + '</div><div class="small">One moment...</div></div>';
+    j('https://api.zippopotam.us/us/' + zip).then(function (d) {
+      var p = d.places[0]; local = { zip: zip, city: p['place name'], state: p['state abbreviation'], lat: +p.latitude, lon: +p.longitude };
+      var y = new Date().getFullYear() - 1, tasks = [];
+      tasks.push(j('https://archive-api.open-meteo.com/v1/archive?latitude=' + local.lat + '&longitude=' + local.lon + '&start_date=' + y + '-01-01&end_date=' + y + '-12-31&daily=temperature_2m_mean&temperature_unit=fahrenheit').then(function (w) {
+        var t = w.daily.temperature_2m_mean, hd = 0, cd = 0; t.forEach(function (x) { if (x == null) return; if (x < 65) hd += 65 - x; else cd += x - 65; });
+        local.hdd = Math.round(hd); local.cdd = Math.round(cd);
+      }).catch(function () {}));
+      if (KEYS.eia) {
+        var e = 'https://api.eia.gov/v2/', q = '&frequency=annual&data%5B0%5D=' ;
+        tasks.push(j(e + 'electricity/retail-sales/data/?api_key=' + KEYS.eia + q + 'price&facets%5Bsectorid%5D%5B%5D=RES&facets%5Bstateid%5D%5B%5D=' + local.state + '&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=desc&length=1').then(function (r) { local.elec = +r.response.data[0].price; }).catch(function () {}));
+        tasks.push(j(e + 'natural-gas/pri/sum/data/?api_key=' + KEYS.eia + q + 'value&facets%5Bprocess%5D%5B%5D=PRS&facets%5Bduoarea%5D%5B%5D=S' + local.state + '&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=desc&length=1').then(function (r) { local.gas = +r.response.data[0].value; }).catch(function () {}));
+      }
+      if (KEYS.census) tasks.push(j('https://api.census.gov/data/2022/acs/acs5?get=B25035_001E&for=zip%20code%20tabulation%20area:' + zip + '&key=' + KEYS.census).then(function (r) { var v = +r[1][0]; if (v > 1800) local.year = v; }).catch(function () {}));
+      return Promise.all(tasks).then(function () { calc(); var qz = document.querySelector('#q-form [name=zip]'); if (qz && !qz.value) qz.value = zip; });
+    }).catch(function () { $('w-facts').innerHTML = '<div class="card"><div class="k">ZIP not found</div><div class="v">Try another</div><div class="small">Enter a 5-digit US ZIP code.</div></div>'; });
+  }
+  ['w-n', 'w-s', 'w-m', 'w-o'].forEach(function (id) { $(id).addEventListener('input', calc); $(id).addEventListener('change', calc); });
+  $('w-z').addEventListener('input', function () { var z = this.value.replace(/\D/g, ''); if (z.length === 5) lookup(z); });
+  Array.prototype.forEach.call(root.querySelectorAll('.st'), function (el) {
+    el.addEventListener('click', function () { $('w-s').value = el.getAttribute('data-s'); calc(); document.getElementById('est').scrollIntoView({ behavior: 'smooth' }); });
+  });
+  $('q-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var fd = new FormData(this), body = new URLSearchParams();
+    ['name', 'email', 'phone', 'zip', 'count', 'timeline', 'notes'].forEach(function (k) { body.append('entry.' + F[k], fd.get(k) || ''); });
+    body.append('entry.' + F.style, $('w-s').value); body.append('entry.' + F.material, $('w-m').value); body.append('entry.' + F.estimate, calc());
+    fetch(FORM, { method: 'POST', mode: 'no-cors', body: body }).finally(function () {
+      $('q-wrap').innerHTML = '<div class="ok">Thank you. Your request is in. A local installer may reach out with a written quote. Compare at least two, and ask for the U-factor and warranty in writing.</div>';
+    });
+  });
+  calc();
+})();

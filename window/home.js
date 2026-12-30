@@ -65,6 +65,7 @@
     '#uswc .card{background:#fffdf7;border:1px solid #e0d2b4;border-left:5px solid var(--green2);padding:16px 16px 14px;border-radius:3px;box-shadow:0 3px 8px rgba(60,40,15,.08)}',
     '#uswc .card .k{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--oak)}',
     '#uswc .card .v{font-size:1.6rem;color:var(--green);margin:2px 0}',
+    '#uswc .mats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}',
     '#uswc .styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}',
     '#uswc .st{background:#fffdf7;border:1px solid #d9c9a6;border-radius:4px;padding:14px 12px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s}',
     '#uswc .st:hover,#uswc .st.on{transform:translateY(-3px);box-shadow:0 8px 16px rgba(60,40,15,.18);border-color:var(--brass)}',
@@ -84,7 +85,7 @@
     '#uswc .faq summary{cursor:pointer;font-size:1.08rem}',
     '#uswc footer.ft{background:#2b2219;color:#d9c8a6;padding:22px 5%;font-size:.85rem}',
     '#uswc footer.ft a{color:#e8cf95}',
-    '@media(max-width:760px){#uswc .top{flex-direction:column}#uswc nav a{margin:0 8px}#uswc .hero h1{font-size:1.9rem}#uswc .bench{grid-template-columns:1fr}#uswc form.q{grid-template-columns:1fr}#uswc .sheet{transform:none}}'
+    '@media(max-width:760px){#uswc .top{flex-direction:column}#uswc nav a{margin:0 8px}#uswc .hero h1{font-size:1.9rem}#uswc .bench{grid-template-columns:1fr}#uswc form.q{grid-template-columns:1fr}#uswc .sheet{transform:none}#uswc .mats{grid-template-columns:1fr 1fr}}'
   ].join('\n');
   var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
 
@@ -121,7 +122,7 @@
     '<p class="small" id="w-src" style="margin-top:14px"></p></div></div></section>' +
     '<section class="blk" id="styles" style="background:#efe4cc"><h2>Window styles, plainly</h2><p class="sub">Tap a style to price it in the worksheet.</p><div class="styles">' +
     Object.keys(STYLE).map(function (k) { return '<div class="st" data-s="' + k + '">' + svgStyle(k) + '<b>' + k + '</b><span>' + STYLE[k][2] + '</span><em>' + money(STYLE[k][0]) + ' to ' + money(STYLE[k][1]) + ' each</em></div>'; }).join('') +
-    '</div><h3 style="font-weight:normal;margin:30px 0 10px;color:#2f4a3a">Frame materials</h3><div class="facts">' +
+    '</div><h3 style="font-weight:normal;margin:30px 0 10px;color:#2f4a3a">Frame materials</h3><div class="mats">' +
     Object.keys(MAT).map(function (k) { return '<div class="card"><div class="k">' + k + '</div><div class="v" style="font-size:1.2rem">' + money(MAT[k][0]) + ' to ' + money(MAT[k][1]) + '</div><div class="small">' + MAT[k][2] + '</div></div>'; }).join('') +
     '</div></section>' +
     '<section class="blk wood" id="quote"><h2>Get free local quotes</h2><p class="sub">No pressure, no obligation. Tell us about your windows and local installers can follow up with written quotes.</p><div id="q-wrap"><form class="q" id="q-form">' +

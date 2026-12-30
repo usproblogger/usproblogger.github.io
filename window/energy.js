@@ -100,7 +100,7 @@
     return [['Most efficient', eff], ['Best value over its life', val], ['Lowest price, ENERGY STAR', low]];
   }
   function bestHTML(L, heat, sqft) {
-    return '<div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">' + best(L, heat, sqft || 15).map(function (b) { var e = b[1]; return '<div class="card"><div class="k">' + b[0] + '</div><div class="v" style="font-size:1.15rem"><a href="' + cslug(e.frame, e.style) + '">' + e.frame + ' ' + e.style.toLowerCase() + '</a></div><div class="small">U ' + e.u.toFixed(2) + ', about ' + money(e.cost) + ' a year in energy per 15 sq ft window, ' + money(e.lo) + ' to ' + money(e.hi) + ' installed, lasts about ' + e.life + ' years.</div></div>'; }).join('') + '</div>';
+    return '<div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px">' + best(L, heat, sqft || 15).map(function (b) { var e = b[1]; return '<a class="card bf" href="' + cslug(e.frame, e.style) + '"><div class="k">' + b[0] + '</div><div class="v" style="font-size:1.15rem;text-decoration:underline">' + e.frame + ' ' + e.style.toLowerCase() + '</div><div class="small">U ' + e.u.toFixed(2) + ', about ' + money(e.cost) + ' a year in energy per 15 sq ft window, ' + money(e.lo) + ' to ' + money(e.hi) + ' installed, lasts about ' + e.life + ' years.</div><div class="small" style="color:#3e6450;margin-top:6px">See the full ' + e.frame.toLowerCase() + ' ' + e.style.toLowerCase() + ' guide &rarr;</div></a>'; }).join('') + '</div>';
   }
 
   // Energy Planner page

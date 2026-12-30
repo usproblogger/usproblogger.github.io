@@ -111,9 +111,9 @@
       '<label>Heating <select id="p-heat">' + Object.keys(HEAT).map(function (k) { return '<option value="' + k + '">' + HEAT[k][0] + '</option>'; }).join('') + '</select></label>' +
       '<label>Your windows now <select id="p-old">' + Object.keys(OLD).map(function (k) { return '<option value="' + k + '"' + (k === '0.55' ? ' selected' : '') + '>' + OLD[k][0] + '</option>'; }).join('') + '</select></label></div>' +
       '<div id="p-place" class="small" style="margin:8px 0 18px"></div>' +
-      '<h3 class="pl-h">Your windows</h3><div id="p-rows"></div><button class="btn light" id="p-add" type="button">+ Add a window</button>' +
+      '<h3 class="pl-h">Your windows</h3><p class="phook">&#128247; No tape measure handy? Tap <b>Measure from photo</b> on any window for an instant size estimate. <span class="small">Supports JPG or PNG photos.</span></p><div id="p-rows"></div><button class="btn light" id="p-add" type="button">+ Add a window</button>' +
       '<div id="p-out"></div></section>' +
-      '<div id="p-modal" class="pm" hidden><div class="pm-in"><h3>Measure from a photo</h3><p class="small" id="p-step">Choose a straight-on photo of the window. Hold a sheet of letter paper, or use a standard door, in the same plane.</p><input type="file" id="p-file" accept="image/*" capture="environment"><div class="pm-ref">Reference in the photo <select id="p-ref"><option value="11">Letter paper, long side (11 in)</option><option value="8.5">Letter paper, short side (8.5 in)</option><option value="80">Standard door height (80 in)</option><option value="36">Standard door width (36 in)</option><option value="3.37">Credit card, long side (3.37 in)</option></select></div><canvas id="p-cv"></canvas><div><button class="btn light" id="p-undo" type="button">Undo tap</button><button class="btn green" id="p-use" type="button" disabled>Use size</button><button class="btn light" id="p-close" type="button">Cancel</button></div></div></div>';
+      '<div id="p-modal" class="pm" hidden><div class="pm-in"><h3>Measure from a photo</h3><p class="small" id="p-step">Choose a straight-on photo of the window. Hold a sheet of letter paper, or use a standard door, in the same plane.</p><input type="file" id="p-file" accept="image/*" capture="environment"><div class="small" style="margin:4px 0 8px">Supports JPG or PNG photos.</div><div class="pm-ref">Reference in the photo <select id="p-ref"><option value="11">Letter paper, long side (11 in)</option><option value="8.5">Letter paper, short side (8.5 in)</option><option value="80">Standard door height (80 in)</option><option value="36">Standard door width (36 in)</option><option value="3.37">Credit card, long side (3.37 in)</option></select></div><canvas id="p-cv"></canvas><div><button class="btn light" id="p-undo" type="button">Undo tap</button><button class="btn green" id="p-use" type="button" disabled>Use size</button><button class="btn light" id="p-close" type="button">Cancel</button></div></div></div>';
     var L = getLocal();
     if (L) { document.getElementById('p-zip').value = L.zip; }
     addRow({ room: 'Living room', style: 'Double-hung', frame: 'Vinyl', w: 36, h: 60, n: 2 });
@@ -163,13 +163,16 @@
     Object.keys(STYLE).forEach(function (s) { Object.keys(MAT).forEach(function (f) { var e = newWin(s, f, sq, L, heat); e.style = s; e.frame = f; e.sav = o.cost - e.cost; if (e.lo <= exMax) all.push(e); }); });
     var key = { energy: function (e) { return e.cost; }, price: function (e) { return e.mid; }, value: function (e) { return e.yearly; } }[exSort];
     all.sort(function (a, b) { return key(a) - key(b); });
-    var btn = function (k, t) { return '<button type="button" class="btn ' + (exSort === k ? 'green' : 'light') + '" data-sort="' + k + '">' + t + '</button>'; };
+    var btn = function (k, t) { return '<button type="button" class="spill' + (exSort === k ? ' on' : '') + '" data-sort="' + k + '">' + t + '</button>'; };
+    var minC = Math.min.apply(null, all.map(function (e) { return e.cost; })), minY = Math.min.apply(null, all.map(function (e) { return e.yearly; })), minP = Math.min.apply(null, all.map(function (e) { return e.mid; }));
+    var tagOf = function (e) { return e.cost === minC ? 'Most Efficient' : e.yearly === minY ? 'Best Value' : e.mid === minP ? 'Lowest Cost' : ''; };
+    var t3 = function (e) { var d = { style: e.style, frame: e.frame, lo: e.lo, hi: e.hi, sav: e.sav, tag: tagOf(e) }; return '<button type="button" class="t3s" data-s="' + e.style + '" data-f="' + e.frame + '" data-t3=\'' + JSON.stringify(d).replace(/'/g, '&#39;') + '\'>+ Top 3</button>'; };
     return '<h3 class="pl-h">Play with every option</h3><p class="small">All 30 style and frame pairs for a ' + sq.toFixed(1) + ' sq ft window in your climate. Sort them and set the most you want to pay per window.</p>' +
-      '<div class="ex-ctl">' + btn('value', 'Best value') + btn('energy', 'Lowest energy') + btn('price', 'Lowest price') +
+      '<div class="ex-ctl"><span class="small" style="margin-right:6px">Sort by:</span>' + btn('energy', 'Most Efficient') + btn('value', 'Best Value') + btn('price', 'Lowest Cost') +
       '<label class="small">Max per window: <b id="ex-v">' + money(exMax) + '</b> <input type="range" id="ex-max" min="300" max="3000" step="50" value="' + exMax + '"></label></div>' +
-      '<div class="pl-scroll"><table class="ct" style="max-width:none"><tr><th>Option</th><th>U-factor</th><th>Energy cost a year</th><th>Saves a year</th><th>Installed, each</th><th>Lasts</th><th>Cost per year of life</th></tr>' +
-      (all.length ? all.map(function (e, i) { return '<tr' + (i === 0 ? ' style="background:#eef3e8"' : '') + '><td><a href="' + cslug(e.frame, e.style) + '">' + e.frame + ' ' + e.style.toLowerCase() + '</a></td><td>' + e.u.toFixed(2) + (e.star ? ' &#10003;' : '') + '</td><td>' + money(e.cost) + '</td><td>' + money(e.sav) + '</td><td>' + money(e.lo) + ' to ' + money(e.hi) + '</td><td>' + e.life + ' yrs</td><td>' + money(e.yearly) + '</td></tr>'; }).join('') : '<tr><td colspan="7">Nothing starts under that price. Slide the max up.</td></tr>') +
-      '</table></div><p class="small">Cost per year of life = energy a year plus the mid installed price spread over the frame&#39;s typical life.</p>';
+      '<div class="pl-scroll"><table class="ct" style="max-width:none"><tr><th>Option</th><th>U-factor</th><th>Energy cost a year</th><th>Saves a year</th><th>Installed, each</th><th>Lasts</th><th>Cost per year of life</th><th>Compare</th></tr>' +
+      (all.length ? all.map(function (e, i) { return '<tr' + (i === 0 ? ' style="background:#eef3e8"' : '') + '><td><a href="' + cslug(e.frame, e.style) + '">' + e.frame + ' ' + e.style.toLowerCase() + '</a></td><td>' + e.u.toFixed(2) + (e.star ? ' &#10003;' : '') + '</td><td>' + money(e.cost) + '</td><td>' + money(e.sav) + '</td><td>' + money(e.lo) + ' to ' + money(e.hi) + '</td><td>' + e.life + ' yrs</td><td>' + money(e.yearly) + '</td><td>' + t3(e) + '</td></tr>'; }).join('') : '<tr><td colspan="8">Nothing starts under that price. Slide the max up.</td></tr>') +
+      '</table></div><p class="small">Tap + Top 3 to pin up to three options and compare them at the bottom of the screen. Cost per year of life = energy a year plus the mid installed price spread over the frame&#39;s typical life.</p>';
   }
   document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-sort]'); if (b) { exSort = b.getAttribute('data-sort'); run(); } });
   document.addEventListener('input', function (ev) { if (ev.target.id === 'ex-max') { var v = document.getElementById('ex-v'); if (v) v.textContent = money(+ev.target.value); } });
@@ -234,7 +237,12 @@
     usPrices().then(function () { draw(US); });
   }
   var ce = document.getElementById('uswc-combo'); if (ce) comboPage(ce);
-  window.USWCE = { bestHTML: bestHTML, table: table, newWin: newWin, oldWin: oldWin, zoneOf: zoneOf, proof: proof };
+  function tagFor(style, frame, L) {
+    var b = best(L, 'gas', 15), names = ['Most Efficient', 'Best Value', 'Lowest Cost'];
+    for (var i = 0; i < 3; i++) if (b[i][1].style === style && b[i][1].frame === frame) return names[i];
+    return '';
+  }
+  window.USWCE = { tagFor: tagFor, bestHTML: bestHTML, table: table, newWin: newWin, oldWin: oldWin, zoneOf: zoneOf, proof: proof };
   var pe = document.getElementById('uswc-planner'); if (pe) planner(pe);
   fillTables();
   if (window.USWC_ON_ENERGY) window.USWC_ON_ENERGY();

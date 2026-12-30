@@ -100,7 +100,7 @@
     '#uswc table.sch input{width:100%;min-width:84px;font:inherit;font-size:.85rem;padding:4px;border:1px solid #e0d2b4;background:#fff}',
     '#uswc a.card.bf{display:block;text-decoration:none;color:inherit;cursor:pointer}#uswc a.card.bf:hover{box-shadow:0 6px 14px rgba(60,40,15,.22)}',
     '#uswc table.ct a{text-decoration:underline}',
-    '#uswc .exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}#uswc .exg figure{margin:0;background:#fffdf7;border:1px solid #e0d2b4;border-radius:3px;overflow:hidden}#uswc .exg img{width:100%;height:220px;object-fit:cover;display:block}#uswc .exg figcaption{padding:8px 10px;font-size:.9rem}#uswc .exg figcaption a{font-size:.75rem;color:#6b5a3e}',
+    '#uswc .exg{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:12px;margin-top:18px}@media (max-width:900px){#uswc .exg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:480px){#uswc .exg{grid-template-columns:1fr}}#uswc .exg figure{margin:0;background:#fffdf7;border:1px solid #e0d2b4;border-radius:3px;overflow:hidden}#uswc .exg img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;display:block}#uswc .exg figcaption{padding:8px 10px;font-size:.9rem}#uswc .exg figcaption a{font-size:.75rem;color:#6b5a3e}',
     '#uswc table.ct:not(.sch) tr:first-child th{cursor:pointer;user-select:none}#uswc table.ct:not(.sch) tr:first-child th:after{content:" \\2195";opacity:.45;font-size:.85em}#uswc table.ct th.s-asc:after{content:" \\25B2";opacity:1}#uswc table.ct th.s-desc:after{content:" \\25BC";opacity:1}',
     '#uswc .pl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fffdf7;border:1px solid #e0d2b4;border-radius:4px;padding:10px;margin:0 0 8px}',
     '#uswc .pl-row .r-room{width:130px}#uswc .pl-row input[type=number]{width:70px}',
@@ -232,7 +232,7 @@
     var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
     return '<h2 style="margin-top:30px">Real examples</h2><p class="sub">Real product lines you can ask a dealer about, and real buildings with ' + k.toLowerCase() + ' windows. We are independent and not paid by these makers.</p>' +
       '<div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">' + E.p.map(function (p) { return '<a class="card bf" href="' + p[3] + '" target="_blank" rel="noopener"><div class="k">' + esc(p[0]) + '</div><div class="v" style="font-size:1.1rem">' + esc(p[1]) + '</div><div class="small">' + esc(p[2]) + '</div><div class="small" style="color:#3e6450;margin-top:6px">See it on ' + esc(p[0]) + '.com &rarr;</div></a>'; }).join('') + '</div>' +
-      (E.ph.length ? '<div class="exg">' + E.ph.map(function (x) { return '<figure><img loading="lazy" src="' + x.src + '" alt="' + esc(x.cap) + '"><figcaption>' + esc(x.cap) + '<br><a href="' + x.page + '" target="_blank" rel="noopener">Photo: ' + esc(x.by) + ', ' + esc(x.lic) + ', via Wikimedia Commons</a></figcaption></figure>'; }).join('') + '</div>' : '');
+      (E.ph.length ? '<div class="exg" style="--n:' + E.ph.length + '">' + E.ph.map(function (x) { return '<figure><img loading="lazy" src="' + x.src + '" alt="' + esc(x.cap) + '"><figcaption>' + esc(x.cap) + '<br><a href="' + x.page + '" target="_blank" rel="noopener">Photo: ' + esc(x.by) + ', ' + esc(x.lic) + ', via Wikimedia Commons</a></figcaption></figure>'; }).join('') + '</div>' : '');
   }
   if (TYPE) {
     var k = TYPE, I = INFO[k], T = TIPS[k], st = STYLE[k];

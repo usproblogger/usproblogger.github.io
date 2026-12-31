@@ -44,7 +44,7 @@
   // Installed price per linear foot, 2026 (HomeGuide custom cabinets and built-in bookshelves guides; LocalGoingRate closets; ushomecosts carpenter labor $40-$100/hr)
   var PROJ = {
     'Custom kitchen cabinets': { u: 'linear ft of cabinets', lo: 500, hi: 1200, def: 20 },
-    'Built-in bookcase or media wall': { u: 'linear ft of wall', lo: 300, hi: 850, def: 8 },
+    'Built-in bookcase': { u: 'linear ft of wall', lo: 300, hi: 850, def: 8 },
     'Closet build-out': { u: 'linear ft of closet', lo: 175, hi: 600, def: 6 },
     'Custom furniture piece': { u: 'board feet of wood', lo: 0, hi: 0, def: 30, furn: true }
   };
@@ -83,7 +83,7 @@
     '#wws .hero h1{font-size:3.1rem;line-height:1.08;margin:0 0 12px;color:var(--navy);font-weight:800}',
     '#wws .hero p{font-size:1.15rem;margin:0 auto 20px;max-width:620px;color:#1d2430}',
     '#wws .btn{display:inline-block;background:var(--or);color:#fff !important;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:6px;border:0;cursor:pointer;font:inherit;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.18)}#wws .btn:hover{filter:brightness(1.07)}#wws .btn.ghost{background:transparent;color:var(--navy) !important;border:2px solid var(--navy);box-shadow:none;margin-left:10px}',
-    '#wws .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 22px;margin-top:-56px;position:relative;z-index:2}',
+    '#wws .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 22px;margin-top:-56px;position:relative;z-index:2;align-items:stretch}#wws .tc.stack label.blk{display:block}#wws .tc label.blk select{width:100%;margin-top:3px}',
     '#wws .tc{background:var(--navy);color:#fff;border-radius:14px;padding:18px 16px;box-shadow:0 8px 18px rgba(20,48,90,.28)}#wws .tc h3{margin:0 0 6px;font-size:1.18rem;text-align:center}#wws .tc .d{font-size:.88rem;text-align:center;color:#d9e3f2;margin:0 0 10px}',
     '#wws .tc label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;margin:6px 0}#wws .tc input,#wws .tc select{width:56%;padding:6px 8px;border-radius:5px;border:0;font:inherit;font-size:.9rem;color:#1d2430}',
     '#wws .tc .btn{width:100%;margin-top:8px;text-align:center}#wws .tc .res{margin-top:10px;font-size:.92rem;text-align:center;min-height:2.6em}#wws .tc .res b{color:#ffd2a8}',
@@ -115,8 +115,8 @@
         '<label>Length (ft)<input id="bf-l" type="number" min="0" step="0.5" value="8"></label><label>Width (in)<input id="bf-w" type="number" min="0" step="0.25" value="6"></label><label>Thickness (in)<input id="bf-t" type="number" min="0" step="0.25" value="1"></label><label>How many<input id="bf-n" type="number" min="1" step="1" value="1"></label><label>Wood<select id="bf-s">' + opts(WOOD, 'Red oak') + '</select></label>' +
         '<button class="btn" id="bf-go">Calculate BF</button><div class="res" id="bf-r"></div></div>' +
       '<div class="tc"><h3>Lumber Price Trend</h3><p class="d">U.S. lumber producer price index, last 24 months.</p><div id="ppi"><p class="d">Loading government data...</p></div></div>' +
-      '<div class="tc"><h3>Project Cost Estimator</h3><p class="d">Typical 2026 installed prices.</p>' +
-        '<label>Project<select id="pe-p">' + opts(PROJ, 'Custom kitchen cabinets') + '</select></label><label><span id="pe-u">Linear ft</span><input id="pe-n" type="number" min="0" step="1" value="20"></label><label>Wood<select id="pe-s">' + opts(WOOD, 'White oak') + '</select></label><label>Finish level<select id="pe-f"><option>Basic</option><option selected>Mid</option><option>Premium</option></select></label>' +
+      '<div class="tc stack"><h3>Project Cost Estimator</h3><p class="d">Typical 2026 installed prices.</p>' +
+        '<label class="blk">Project<select id="pe-p">' + opts(PROJ, 'Custom kitchen cabinets') + '</select></label><label><span id="pe-u">Linear ft</span><input id="pe-n" type="number" min="0" step="1" value="20"></label><label>Wood<select id="pe-s">' + opts(WOOD, 'White oak') + '</select></label><label>Finish level<select id="pe-f"><option>Basic</option><option selected>Mid</option><option>Premium</option></select></label>' +
         '<button class="btn" id="pe-go">Estimate</button><div class="res" id="pe-r"></div></div>' +
       '<div class="tc" id="pros-card"><h3>For Pros</h3><p class="d">Free shop tools, no sign-up.</p><div class="pros">' +
         '<a href="#pros">' + ic('calc', 34) + 'Material List</a><a href="#woods">' + ic('chart', 34) + 'Wood Prices</a><a href="#pros">' + ic('tape', 34) + 'Waste Factor</a><a href="#quote">' + ic('pro', 34) + 'Send a Job</a></div></div>' +
@@ -182,7 +182,7 @@
     var line = pts.map(function (p, i) { return X(i).toFixed(1) + ',' + Y(p.v).toFixed(1); }).join(' ');
     var area = 'M' + X(0) + ',' + (H - pb) + ' L' + line.replace(/ /g, ' L') + ' L' + X(pts.length - 1) + ',' + (H - pb) + 'Z';
     var g = '', k; for (k = 0; k <= 3; k++) { var v = mn + r * k / 3, y = Y(v); g += '<line x1="' + pl + '" x2="' + (W - 4) + '" y1="' + y + '" y2="' + y + '" stroke="#3b5d8f" stroke-width="1"/><text x="' + (pl - 4) + '" y="' + (y + 4) + '" fill="#cdd8ea" font-size="10" text-anchor="end">' + Math.round(v) + '</text>'; }
-    var lab = [0, Math.floor(pts.length / 2), pts.length - 1].map(function (i) { return '<text x="' + X(i) + '" y="' + (H - 6) + '" fill="#cdd8ea" font-size="10" text-anchor="middle">' + pts[i].m + '</text>'; }).join('');
+    var lab = [0, Math.floor(pts.length / 2), pts.length - 1].map(function (i) { return '<text x="' + X(i) + '" y="' + (H - 6) + '" fill="#cdd8ea" font-size="10" text-anchor="' + (i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle') + '">' + pts[i].m + '</text>'; }).join('');
     var last = pts[pts.length - 1], yr = pts.length > 12 ? pts[pts.length - 13] : pts[0], ch = (last.v / yr.v - 1) * 100;
     $('ppi').innerHTML = '<svg class="ch" viewBox="0 0 ' + W + ' ' + H + '">' + g + '<path d="' + area + '" fill="rgba(238,122,34,.22)"/><polyline points="' + line + '" fill="none" stroke="' + C.orange + '" stroke-width="2.5"/><circle cx="' + X(pts.length - 1) + '" cy="' + Y(last.v) + '" r="4" fill="' + C.orange + '"/>' + lab + '</svg>' +
       '<div class="res">' + last.m + ': index <b>' + last.v.toFixed(1) + '</b><br>' + (ch >= 0 ? 'up ' : 'down ') + Math.abs(ch).toFixed(1) + '% from a year ago</div><p class="d" style="font-size:.75rem;margin:4px 0 0">Source: U.S. Bureau of Labor Statistics, PPI lumber (WPU081)' + (src ? ', ' + src : '') + '</p>';

@@ -142,6 +142,25 @@
       '<label class="full">Details<textarea name="notes" rows="4" placeholder="Size, room, timeline, photos you can send later"></textarea></label><div class="full"><button class="btn" type="submit">Send my quote request</button></div><div class="msg" id="qf-m"></div></form></section>' +
     '<div class="foot sans"><span>' + bLogo + '<a href="#tools">Tools</a><a href="#services">Services</a><a href="#woods">Wood Guide</a><a href="#quote">Quote</a></span><span>&copy; ' + new Date().getFullYear() + ' ' + esc(CFG.name) + '</span></div>';
 
+  // ---------- BLOGGER TAKEOVER: hide every theme part except this gadget (theme-agnostic) ----------
+  if (!/github\.io$|^localhost$/.test(location.hostname) && CFG.takeover !== false) {
+    var tk = document.createElement('style');
+    tk.textContent = 'html,body{background:' + C.kraft + ' !important;margin:0 !important;padding:0 !important}.wws-anc{display:block !important;max-width:none !important;width:auto !important;margin:0 auto !important;padding:0 !important;border:0 !important;background:transparent !important;box-shadow:none !important;float:none !important;position:static !important;transform:none !important}.wws-hide{display:none !important}#cookieChoiceInfo{z-index:99}';
+    document.head.appendChild(tk);
+    var takeover = function () {
+      var n = root;
+      while (n && n.parentNode && n !== document.body) {
+        var par = n.parentNode;
+        Array.prototype.forEach.call(par.children, function (sib) { if (sib !== n && !/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(sib.tagName) && sib.id !== 'cookieChoiceInfo') sib.classList.add('wws-hide'); });
+        if (par !== document.body) par.classList.add('wws-anc');
+        n = par;
+      }
+      root.style.margin = '0 auto';
+    };
+    takeover(); document.addEventListener('DOMContentLoaded', takeover); window.addEventListener('load', takeover);
+    if (!document.querySelector('meta[name=robots]')) { var mr = document.createElement('meta'); mr.name = 'robots'; mr.content = 'noindex,nofollow'; document.head.appendChild(mr); }
+  }
+
   function $(id) { return document.getElementById(id); }
 
   // ---------- BOARD FOOT ----------

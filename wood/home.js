@@ -103,6 +103,61 @@
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
+  // ---------- UNION LOCAL LAYOUT (used when CFG.union is set, e.g. wood/local58.html); shop layout below is unchanged ----------
+  if (CFG.union) { renderUnion(CFG.union); return; }
+  function renderUnion(U) {
+    var ucss = [
+      '#wws .demo{background:#fff3c4;color:#5a4300;text-align:center;font:600 .85rem -apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:6px 10px;border-bottom:1px solid #e0c766}',
+      '#wws .ph{background:#fff3c4;border:1px dashed #c9a400;border-radius:4px;padding:0 4px;font-style:italic;color:#6b5200}',
+      '#wws .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}#wws .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}',
+      '#wws .card{background:#fffaf1;border:1px solid #e3cfa9;border-left:5px solid var(--or);border-radius:8px;padding:16px}#wws .card h3{margin:0 0 6px;color:var(--navy);font-size:1.15rem}#wws .card p,#wws .card li{font-size:.95rem}#wws .card ul{margin:6px 0;padding-left:18px}',
+      '#wws .big{font-size:2.2rem;font-weight:800;color:var(--or);line-height:1.1}',
+      '#wws .links a{display:block;background:#fffaf1;border:1px solid #e3cfa9;border-radius:8px;padding:12px 14px;text-decoration:none;font-weight:700;color:var(--navy)}#wws .links a span{display:block;font-weight:400;font-size:.85rem;color:#5b5446}#wws .links a:hover{border-color:var(--or)}',
+      '#wws .off td:first-child{font-weight:700;color:var(--navy);width:40%}#wws .off th{cursor:default}',
+      '@media(max-width:900px){#wws .grid3{grid-template-columns:1fr 1fr}}@media(max-width:600px){#wws .grid2,#wws .grid3{grid-template-columns:1fr}}'
+    ].join('\n');
+    var s2 = document.createElement('style'); s2.textContent = ucss; document.head.appendChild(s2);
+    function ph(t) { return '<span class="ph">[Placeholder: ' + esc(t) + ']</span>'; }
+    function lk(l) { return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + (l[2] ? '<span class="sans">' + esc(l[2]) + '</span>' : '') + '</a>'; }
+    var parts = CFG.name.split(' ');
+    var nav = [['#meetings', 'Meetings'], ['#dues', 'Dues'], ['#apprentice', 'Apprenticeship'], ['#benefits', 'Benefits'], ['#news', 'News'], ['#officers', 'Officers'], ['#links', 'Member Links']];
+    root.innerHTML =
+      '<div class="demo">' + esc(U.demoBanner || 'Demo, not the official site') + '</div>' +
+      '<div class="top"><a class="brand" href="#">' + esc(parts.slice(0, 2).join(' ')) + '<small>' + esc(parts.slice(2).join(' ')) + '</small></a><nav>' + nav.map(function (n, i) { return '<a' + (i === 1 ? ' class="q"' : '') + ' href="' + n[0] + '">' + n[1] + '</a>'; }).join('') + '</nav></div>' +
+      '<div class="hero" style="background-image:url(' + BASE + 'hero.jpg)"><div class="in"><h1>' + esc(CFG.tagline) + '</h1><p>' + esc(CFG.sub) + '</p><a class="btn" href="#meetings">Next Meeting</a><a class="btn ghost" href="#dues">Pay Dues</a></div></div>' +
+      '<div class="tools sans">' +
+        '<div class="tc"><h3>Next Union Meeting</h3><p class="d">' + esc(U.meetingRule) + '</p><div class="res" id="u-meet"></div></div>' +
+        '<div class="tc"><h3>Dues This Quarter</h3><p class="d">Pick your class to see what you owe.</p><label class="blk" style="display:block"><select id="u-cls" style="width:100%">' + U.dues.map(function (d, i) { return '<option value="' + i + '">' + esc(d[0]) + '</option>'; }).join('') + '</select></label><div class="res" id="u-due"></div></div>' +
+        '<div class="tc"><h3>Hall Office</h3><p class="d">' + esc(U.address) + '</p><div class="res" id="u-open"></div><p class="d" style="margin-top:6px">' + esc(U.phone) + '</p></div>' +
+        '<div class="tc"><h3>Member Quick Links</h3><div class="pros">' + U.quick.map(function (q) { return '<a href="' + esc(q[1]) + '" target="_blank" rel="noopener">' + ic(q[2], 30) + esc(q[0]) + '</a>'; }).join('') + '</div></div>' +
+      '</div>' +
+      '<section id="meetings"><h2>Meetings</h2><div class="grid2 sans"><div class="card"><h3>Monthly membership meeting</h3><p>' + esc(U.meetingRule) + '</p><p><b>Where:</b> ' + esc(U.meetingPlace) + '</p><p>' + esc(U.meetingNote) + '</p></div><div class="card"><h3>Upcoming dates</h3><ul id="u-dates"></ul><p class="note">Dates are worked out from the second-Tuesday rule. Special called meetings are posted by the Hall. ' + ph('Hall confirms holiday changes') + '</p></div></div></section>' +
+      '<section id="dues"><h2>Dues</h2><p class="lead sans">' + esc(U.duesIntro) + '</p><div class="grid2 sans"><div class="ml"><table class="off"><thead><tr><th>Member class</th><th>Per quarter</th></tr></thead><tbody>' + U.dues.map(function (d) { return '<tr><td>' + esc(d[0]) + '</td><td>' + esc(d[2] || money(d[1])) + '</td></tr>'; }).join('') + '</tbody></table></div><div class="card"><h3>Ways to pay</h3><ul>' + U.payWays.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div></div></section>' +
+      '<section id="apprentice"><h2>Apprenticeship</h2><p class="lead sans">' + esc(U.apprIntro) + '</p><div class="steps sans">' + U.apprSteps.map(function (s) { return '<div class="stp"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div></section>' +
+      '<section id="benefits"><h2>Benefits</h2><div class="svc sans">' + U.benefits.map(function (b) { return '<div class="sv">' + ic(b[2], 34) + '<b>' + esc(b[0]) + '</b><span>' + esc(b[1]) + '</span></div>'; }).join('') + '</div></section>' +
+      '<section id="news"><h2>News and actions</h2><div class="grid3 sans">' + U.news.map(function (n) { return '<div class="card"><p class="note">' + esc(n[0]) + '</p><h3>' + esc(n[1]) + '</h3><p>' + (n[2] === 'PH' ? ph('Hall posts its own news here from a phone, no coding needed') : esc(n[2])) + '</p></div>'; }).join('') + '</div></section>' +
+      '<section id="officers"><h2>Officers and contacts</h2><div class="grid2 sans"><div class="ml"><table class="off"><thead><tr><th>Office</th><th>Name</th></tr></thead><tbody>' + U.officers.map(function (o) { return '<tr><td>' + esc(o[0]) + '</td><td>' + esc(o[1]) + '</td></tr>'; }).join('') + '</tbody></table><p class="note">' + esc(U.officersNote) + '</p></div><div class="card"><h3>Contact the Hall</h3><p>' + esc(U.address) + '</p><p>Phone ' + esc(U.phone) + '<br>Fax ' + esc(U.fax) + '<br>Email ' + esc(U.email) + '</p><p>' + esc(U.hoursText) + '</p><p>Business representative: ' + ph('name and cell') + '</p></div></div></section>' +
+      '<section id="links"><h2>Member links</h2><div class="grid3 links sans">' + U.links.map(lk).join('') + '</div><p class="note sans">' + esc(U.sourceNote) + '</p></section>' +
+      '<div class="foot sans"><span><a href="#meetings">Meetings</a><a href="#dues">Dues</a><a href="#apprentice">Apprenticeship</a><a href="#links">Member Links</a></span><span>' + esc(U.footer) + '</span></div>';
+    function $(id) { return document.getElementById(id); }
+    // Next meetings: second Tuesday of each month, 7:00 pm Chicago time
+    function secondTue(y, m) { var d = new Date(y, m, 1); var off = (2 - d.getDay() + 7) % 7; return new Date(y, m, 1 + off + 7, 19, 0); }
+    var now = new Date(), list = [], y = now.getFullYear(), m = now.getMonth();
+    while (list.length < 4) { var t = secondTue(y, m); if (t.getTime() + 3 * 3600e3 > now.getTime()) list.push(t); m++; if (m > 11) { m = 0; y++; } }
+    var fmt = function (d) { return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); };
+    var days = Math.ceil((new Date(list[0].getFullYear(), list[0].getMonth(), list[0].getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    $('u-meet').innerHTML = '<b>' + fmt(list[0]) + '</b><br>7:00 pm' + (days === 0 ? ', tonight' : days === 1 ? ', tomorrow' : ', in ' + days + ' days') + (U.meetingExtra ? '<br><span style="font-size:.85rem">' + esc(U.meetingExtra) + '</span>' : '');
+    $('u-dates').innerHTML = list.map(function (d) { return '<li>' + fmt(d) + ', 7:00 pm</li>'; }).join('');
+    // Dues: quarter, late fee after the 20th of the first month
+    var q = Math.floor(now.getMonth() / 3), qn = ['1st (Jan to Mar)', '2nd (Apr to Jun)', '3rd (Jul to Sep)', '4th (Oct to Dec)'][q];
+    function due() { var d = U.dues[+$('u-cls').value]; if (!d[1]) { $('u-due').innerHTML = '<b>' + esc(d[2] || 'No dues') + '</b>'; return; } var late = now.getMonth() % 3 === 0 && now.getDate() > 20 || now.getMonth() % 3 > 0; $('u-due').innerHTML = qn + ' quarter: <b>' + money(d[1]) + '</b>' + (late ? '<br><span style="font-size:.85rem">After the 20th of the quarter\'s first month add the $5 late charge: <b>' + money(d[1] + 5) + '</b></span>' : '<br><span style="font-size:.85rem">Pay by the 20th to skip the $5 late charge.</span>'); }
+    $('u-cls').onchange = due; due();
+    // Office open now? Mon-Fri 8-4, lunch 12-1, Chicago time
+    var ct = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' })), h = ct.getHours() + ct.getMinutes() / 60, wd = ct.getDay();
+    var open = wd > 0 && wd < 6 && h >= 8 && h < 16 && !(h >= 12 && h < 13);
+    $('u-open').innerHTML = '<b>' + (open ? 'Open now' : (wd > 0 && wd < 6 && h >= 12 && h < 13 ? 'Closed for lunch' : 'Closed now')) + '</b><br><span style="font-size:.85rem">Mon to Fri 8 to 4, lunch 12 to 1</span>';
+  }
+
   // ---------- HTML ----------
   var woodRows = Object.keys(WOOD).map(function (k) { var w = WOOD[k]; return '<tr><td>' + k + '</td><td data-v="' + w.p[0] + '">' + money2(w.p[0]) + ' to ' + money2(w.p[1]) + '</td><td data-v="' + w.j + '"><span class="bar" style="width:' + Math.round(w.j / 1820 * 90) + 'px"></span>' + w.j.toLocaleString('en-US') + '</td><td>' + w.use + '</td></tr>'; }).join('');
   var bLogo = '<a class="bl" href="https://www.blogger.com" title="Powered by Blogger" aria-label="Blogger"><svg width="22" height="22" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#ff8000"/><path fill="#fff" d="M8 6h5.2a3.3 3.3 0 0 1 3.3 3.3v.4c0 .5.4.9.9.9a1.2 1.2 0 0 1 1.2 1.2v2.9A3.3 3.3 0 0 1 15.3 18H8.7A3.3 3.3 0 0 1 5.4 14.7V8.6A2.6 2.6 0 0 1 8 6zm1.3 3.2a.8.8 0 0 0 0 1.6h3.3a.8.8 0 0 0 0-1.6zm0 4a.8.8 0 0 0 0 1.6h5.4a.8.8 0 0 0 0-1.6z"/></svg></a>';
